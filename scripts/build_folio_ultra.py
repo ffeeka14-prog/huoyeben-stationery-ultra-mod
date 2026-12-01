@@ -12,7 +12,7 @@ out, mode = sys.argv[sys.argv.index("--") + 1:]
 out = Path(out).resolve()
 out.mkdir(parents=True, exist_ok=True)
 low = mode == "runtime"
-steps = 96 if mode == "ultra" else (46 if low else 128)
+steps = 84 if mode == "ultra" else (46 if low else 128)
 mm = .001
 scene = bpy.context.scene
 bpy.ops.object.select_all(action="SELECT")
@@ -65,6 +65,7 @@ gold_trim = material("GoldTrim", (.83, .56, .25), .95, .14, coat=.32, coat_rough
 pellet = material("TippingAlloy", (.68, .73, .77), .96, .09, coat=.35, coat_rough=.04)
 feed = material("Ebonite", (.016, .020, .022), .03, .31, True, coat=.16, coat_rough=.26)
 ink = material("Reservoir", (.027, .051, .066), .22, .16)
+crown_ivory = material("CrownIvory", (.93, .92, .88), .01, .09, False, coat=1.0, coat_rough=.025)
 parts = []
 
 
@@ -263,6 +264,11 @@ surface("Grip", [
     (15.70, 3.44), (15.79, 3.68), (15.98, 3.86), (16.36, 3.92), (18.0, 3.85), (22.0, 3.68),
     (28.0, 3.82), (36.0, 4.52), (43.0, 5.28), (47.35, 5.60), (47.55, 5.56), (48.4, 5.50), (49.35, 5.42)
 ], body, "grip", grip_section)
+facet_collar = surface("FacetNibCollar", [
+    (15.80, 3.68), (15.88, 3.88), (16.00, 3.96), (16.36, 3.96), (16.46, 3.88), (16.50, 3.68),
+    (16.50, 3.50), (15.80, 3.50)
+], trim, "grip", n=40 if low else 96, hollow=True)
+facet_collar["overlay"] = "grip-trim"
 surface("Collar", [
     (47.62, 5.51), (47.70, 5.64), (47.80, 5.69), (48.50, 5.69), (48.60, 5.64), (48.68, 5.51)
 ], trim, "ring")
@@ -281,7 +287,7 @@ surface("Spigot", [
 ], feed, "core", n=40 if low else 80)
 
 thread = []
-samples = 240 if mode == "ultra" else (76 if low else 320)
+samples = 196 if mode == "ultra" else (76 if low else 320)
 for i in range(samples + 1):
     a = 2 * math.pi * 3.85 * i / samples
     for j in range(6):
@@ -330,20 +336,20 @@ nib_widths = [
 
 
 def build_feed(style):
-    # Crisp machined collector fins & dorsal air channel on ebonite feed.
+    # Crisp machined collector fins, recessed dorsal capillary slot & wet ink meniscus on ebonite feed.
     base = [
         (1.95, .28), (2.42, .55), (3.60, 1.05), (5.55, 1.58), (7.65, 2.12),
         (9.60, 2.49), (11.7, 2.57), (15.5, 2.56), (17.4, 2.62)
     ]
     stations = {x: 0.0 for x, _ in base}
-    stations.update({x: 0.0 for x in (4.6, 6.0, 6.6, 7.2, 7.75, 12.2, 13.2, 14.2, 15.2, 16.3, 16.8)})
+    stations.update({x: 0.0 for x in (2.8, 4.6, 6.0, 6.6, 7.2, 7.55, 15.8, 16.3, 16.8)})
     if style == "vented":
-        # 9 thin, crisp flat-walled collector fins with micro-chamfered shoulders.
-        fin_spec = ((0.0, 0.0), (.05, .39), (.33, .39), (.38, 0.0)) if low else (
-            (0.0, 0.0), (.035, .36), (.07, .40), (.31, .40), (.345, .36), (.38, 0.0)
+        # 11 razor-crisp collector fins with micro-chamfered shoulders.
+        fin_spec = ((0.0, 0.0), (.045, .41), (.285, .41), (.33, 0.0)) if low else (
+            (0.0, 0.0), (.03, .37), (.065, .415), (.265, .415), (.30, .37), (.33, 0.0)
         )
-        for i in range(9):
-            start = 8.15 + i * .88
+        for i in range(11):
+            start = 7.72 + i * .72
             for dx, height in fin_spec:
                 stations[round(start + dx, 4)] = height
     rings = [(x, outer_profile(base, x) + fin) for x, fin in sorted(stations.items())]
@@ -351,7 +357,7 @@ def build_feed(style):
     def profile(x, r, y, z):
         width = outer_profile(base, x)
         fin = max(0.0, r - width)
-        fn = fin / .40 if style == "vented" else 0.0
+        fn = fin / .415 if style == "vented" else 0.0
         u, v = y / r, z / r
         if v >= 0:
             across = .95 * width * u
@@ -359,15 +365,20 @@ def build_feed(style):
             minimum_width = outer_profile(nib_widths, x)
             heel = abs(across) / minimum_width
             nib_bottom = arch - (.052 + arch * .76) * min(1, heel)**2.35 - .145
-            return across, min(-.24 + .62 * width * v, nib_bottom - .032)
+            z_top = min(-.24 + .62 * width * v, nib_bottom - .032)
+            if style == "vented":
+                # Hand-cut dorsal capillary ink trench directly beneath the nib slit & breather hole.
+                slot_x = max(0.0, min(1.0, (x - 2.30) / .55, (16.45 - x) / .55))
+                slot_y = max(0.0, 1.0 - (abs(across) / .24) ** 2)
+                z_top -= .148 * slot_x * (slot_y ** 1.25)
+            return across, z_top
         # Underside profile: smooth elliptical belly + crisp planar fin plates + central dorsal groove.
         belly = (-v)**.46
         groove = max(0.0, 1.0 - (abs(u) / .13)**2) * max(0.0, min(1.0, (x - 3.6) / .8, (16.4 - x) / .8))
         if style == "vented":
-            # Keep fin side-walls crisp and radial while carving a central collector ski-slope channel.
-            fin_lateral = fin * .72 * (abs(u)**.65) * (1 if u >= 0 else -1)
-            fin_depth = fin * .86 * ((-v)**.28) * max(0.0, 1.0 - .55 * groove)
-            front_pocket = max(0.0, min(1.0, (x - 4.7) / .55, (7.7 - x) / .55)) * max(0.0, 1.0 - abs(u) * 3.8)
+            fin_lateral = fin * .74 * (abs(u)**.65) * (1 if u >= 0 else -1)
+            fin_depth = fin * .88 * ((-v)**.28) * max(0.0, 1.0 - .55 * groove)
+            front_pocket = max(0.0, min(1.0, (x - 4.7) / .55, (7.45 - x) / .55)) * max(0.0, 1.0 - abs(u) * 3.8)
             yy = .95 * width * u + fin_lateral
             zz = -.24 - width * .48 * belly - fin_depth + .28 * front_pocket + .22 * groove * (1.0 - .35 * fn)
             return yy, zz
@@ -381,13 +392,374 @@ def build_feed(style):
         feed,
         "feed",
         profile,
-        n=108 if mode == "ultra" else (36 if low else 128),
+        n=92 if mode == "ultra" else (40 if low else 128),
     )
     obj["feedOption"] = style
+
+    if style == "vented":
+        # Wet capillary ink meniscus filament glistening inside the dorsal ink slot beneath the breather hole & slit!
+        m_stations = [
+            (2.58, .042), (3.10, .062), (4.50, .082), (6.50, .098), (8.20, .106),
+            (10.50, .104), (13.20, .100), (15.20, .092), (15.72, .052),
+        ]
+        m_n = 14 if low else 24
+        m_verts = []
+        for x, hw in m_stations:
+            arch = .017 + .112 * x
+            nib_bottom = arch - .145
+            z_center = nib_bottom - .088
+            hz = min(.030, hw * .42)
+            for i in range(m_n):
+                a = 2 * math.pi * i / m_n
+                m_verts.append((x, hw * math.cos(a), z_center + hz * math.sin(a)))
+        m_faces = []
+        for row in range(len(m_stations) - 1):
+            for i in range(m_n):
+                j = (i + 1) % m_n
+                m_faces.append((row * m_n + i, row * m_n + j, (row + 1) * m_n + j, (row + 1) * m_n + i))
+        m_faces += [tuple(reversed(range(m_n))), tuple(range(len(m_verts) - m_n, len(m_verts)))]
+        meniscus = mesh("InkMeniscus", m_verts, m_faces, ink, "feed")
+        add_weighted_normal(meniscus)
+        meniscus["feedOption"] = "vented"
+        meniscus["inkMeniscus"] = True
 
 
 for style in ("vented", "rail"):
     build_feed(style)
+
+
+def build_tipping_alloy(family, grind, music=False):
+    """Build slit-bisected welded platinum-iridium tipping alloy (exact X=0 contact origin preserved!).
+    Supports standard 2-tine pellets (round / stub / naginata) with hand-lapped writing sweet-spot
+    AND authentic 3-segment chisel music tipping bars for 3-tine dual-slit music nibs."""
+    stub = grind == "stub"
+    naginata = grind == "naginata"
+    if naginata and not music:
+        pellet_rings = [
+            (0.0, .048), (.03, .134), (.09, .210), (.20, .262), (.36, .286),
+            (.55, .276), (.76, .236), (.98, .178), (1.18, .106), (1.32, .042)
+        ]
+    else:
+        pellet_rings = [
+            (0.0, .052), (.025, .136), (.08, .204), (.17, .248), (.30, .262),
+            (.45, .242), (.62, .196), (.80, .136), (.98, .078), (1.10, .036)
+        ]
+    semi = 38 if mode == "ultra" else (18 if low else 32)
+    slit_gap = .0085
+    p_verts = []
+    p_faces = []
+
+    def append_segment(y_center, half_w_fn, x_rings, sign_wall=0):
+        # Closed manifold lozenge / semi-ellipsoid tipping segment along X.
+        # sign_wall: +1 right of single slit, -1 left of single slit, 0 symmetric center music bar.
+        base_idx = len(p_verts)
+        ring_n = (semi + 1) if sign_wall != 0 else (2 * semi)
+        for x, r in x_rings:
+            hw = half_w_fn(r)
+            # Hand-lapped writing sweet-spot subtle flat bevel on the underside at x = 0.14..0.48
+            lap_x = max(0.0, min(1.0, (x - .08) / .14, (.58 - x) / .18))
+            for i in range(ring_n):
+                if sign_wall != 0:
+                    a = -math.pi / 2 + math.pi * i / semi
+                    cos_a = math.cos(a)
+                    sin_a = math.sin(a)
+                    if naginata and not music:
+                        wy = .92 * hw * (cos_a ** 1.18)
+                        keel = 1.44 * (1.0 - .30 * cos_a) if sin_a < 0 else .74
+                        wz = keel * r * sin_a
+                        pad_z = -.062 * math.sin(math.pi / 2 * min(1.0, x / .48)) - .038 * max(0.0, (x - .48) / .84)
+                    else:
+                        wy = hw * cos_a
+                        wz = (.66 if (stub or music) else (.78 if sin_a > 0 else 1.06)) * r * sin_a
+                        if sin_a < -.55:
+                            # Micro-lapped writing sweet-spot bevel
+                            wz += .11 * r * lap_x * ((-sin_a - .55) / .45)
+                        pad_z = -.046 * math.sin(math.pi / 2 * min(1.0, x / .34)) - .044 * max(0.0, (x - .34) / .76)
+                    y = y_center + sign_wall * (slit_gap + wy)
+                    z = wz + pad_z
+                else:
+                    a = 2 * math.pi * i / ring_n
+                    cos_a = math.cos(a)
+                    sin_a = math.sin(a)
+                    # Center music tipping bar: crisp square-chisel sides facing the two parallel slits
+                    wy = hw * math.copysign(abs(cos_a) ** .55, cos_a)
+                    wz = .68 * r * sin_a
+                    if sin_a < -.55:
+                        wz += .10 * r * lap_x * ((-sin_a - .55) / .45)
+                    pad_z = -.046 * math.sin(math.pi / 2 * min(1.0, x / .34)) - .044 * max(0.0, (x - .34) / .76)
+                    y = y_center + wy
+                    z = wz + pad_z
+                p_verts.append((x, y, z))
+        rows_p = len(x_rings)
+        for row in range(rows_p - 1):
+            for i in range(ring_n):
+                j = (i + 1) % ring_n
+                a0 = base_idx + row * ring_n + i
+                a1 = base_idx + row * ring_n + j
+                b1 = base_idx + (row + 1) * ring_n + j
+                b0 = base_idx + (row + 1) * ring_n + i
+                p_faces.append((a0, a1, b1, b0) if sign_wall >= 0 else (a0, b0, b1, a1))
+        front_cap = [base_idx + i for i in range(ring_n)]
+        back_cap = [base_idx + (rows_p - 1) * ring_n + i for i in range(ring_n)]
+        if sign_wall >= 0:
+            p_faces.append(tuple(reversed(front_cap)))
+            p_faces.append(tuple(back_cap))
+        else:
+            p_faces.append(tuple(front_cap))
+            p_faces.append(tuple(reversed(back_cap)))
+
+    if music:
+        # Three aligned chisel music tipping segments separated by twin slits at y = ±0.385 mm
+        slit_c = .385
+        outer_scale = 2.08 if stub else 1.72
+        append_segment(-slit_c, lambda r: outer_scale * r, pellet_rings, sign_wall=-1)
+        append_segment(0.0, lambda r: min(.368, .368 * min(1.0, (r / .20) ** .65)), pellet_rings, sign_wall=0)
+        append_segment(+slit_c, lambda r: outer_scale * r, pellet_rings, sign_wall=+1)
+    else:
+        w_mult = 2.08 if stub else 1.04
+        append_segment(0.0, lambda r: w_mult * r, pellet_rings, sign_wall=-1)
+        append_segment(0.0, lambda r: w_mult * r, pellet_rings, sign_wall=+1)
+
+    tip = mesh(f"{family.title()} {grind} tipping", p_verts, p_faces, pellet, "nib")
+    add_weighted_normal(tip)
+    tip["nibFamily"] = family
+    tip["nibOption"] = grind
+    tip["contact"] = True
+    return tip
+
+
+def make_emperor_overfeed(metal, shoulder, grind):
+    """Build authentic Sailor King Eagle / Emperor 3D curved gold overfeed reservoir tab
+    hovering cleanly above the nib crown with smoothly forged twin side clamping wings."""
+    stub = grind == "stub"
+    naginata = grind == "naginata"
+    xs = [
+        2.45, 2.52, 2.64, 2.84, 3.15, 3.65, 4.45, 5.55, 6.80, 8.05, 9.15,
+        9.75, 10.15, 10.50, 10.85, 11.20, 11.55, 11.90, 12.25, 12.60,
+        12.95, 13.30, 13.65, 14.05, 14.55, 15.15, 15.80, 16.45
+    ]
+    across = 18 if mode == "ultra" else (9 if low else 16)
+
+    def nib_w_arch(x):
+        w_arch = outer_profile(nib_widths, x) * (1 + (shoulder - 1) * min(1.0, x / 3.8))
+        if stub:
+            w_arch += .33 * max(0.0, 1.0 - x / 2.8)
+        elif naginata:
+            w_arch += .11 * max(0.0, 1.0 - x / 3.2)
+        return w_arch, .018 + .112 * x
+
+    def z_nib(y_abs, w_arch, arch):
+        u = min(1.12, y_abs / max(w_arch, 1e-4))
+        return arch - (.050 + arch * .76) * (u * u * (.35 + .65 * u * u) ** .3)
+
+    def tab_half_w(x, w_arch):
+        # Smooth teardrop nose -> slender golden spine -> organic flowing forged S-curve clasp wings -> rear tang
+        nose = min(1.0, max(0.0, (x - 2.45) / .72))
+        base_w = .16 + .48 * (nose ** .52) + .14 * math.sin(math.pi * min(1.0, max(0.0, (x - 2.45) / 14.0)))
+        wing = math.exp(-((abs(x - 12.10) / 1.12) ** 2.4))
+        return base_w + wing * (w_arch + .22 - base_w)
+
+    verts = []
+    faces = []
+    rings = []
+    thick = .135
+
+    def add_v(pt):
+        idx = len(verts)
+        verts.append(pt)
+        return idx
+
+    for x in xs:
+        w_arch, arch = nib_w_arch(x)
+        tw = tab_half_w(x, w_arch)
+        seat = max(0.0, min(1.0, (x - 11.4) / 3.8))
+        lift = .18 * (1.0 - .84 * seat)
+        top_row = []
+        bot_row = []
+        for k in range(-across, across + 1):
+            y = tw * (k / across)
+            y_abs = abs(y)
+            overhang = max(0.0, y_abs - (w_arch + .03))
+            zt = z_nib(min(y_abs, w_arch + .02), w_arch, arch) + lift + thick - .92 * overhang
+            top_row.append(add_v((x, y, zt)))
+        for k in range(across, -across - 1, -1):
+            y = tw * (k / across)
+            y_abs = abs(y)
+            overhang = max(0.0, y_abs - (w_arch + .03))
+            zt = z_nib(min(y_abs, w_arch + .02), w_arch, arch) + lift + thick - .92 * overhang
+            bot_row.append(add_v((x, y, zt - thick)))
+        rings.append(top_row + bot_row)
+
+    loop_len = 2 * (2 * across + 1)
+    for r in range(len(rings) - 1):
+        ra, rb = rings[r], rings[r + 1]
+        for i in range(loop_len):
+            j = (i + 1) % loop_len
+            faces.append((ra[i], ra[j], rb[j], rb[i]))
+    f0 = rings[0]
+    f0_top, f0_bot = f0[:2 * across + 1], list(reversed(f0[2 * across + 1:]))
+    for k in range(2 * across):
+        faces.append((f0_top[k], f0_top[k + 1], f0_bot[k + 1], f0_bot[k]))
+    f1 = rings[-1]
+    f1_top, f1_bot = f1[:2 * across + 1], list(reversed(f1[2 * across + 1:]))
+    for k in range(2 * across):
+        faces.append((f1_top[k], f1_bot[k], f1_bot[k + 1], f1_top[k + 1]))
+
+    ov = mesh(f"Emperor {grind} overfeed", verts, faces, metal, "nib")
+    bevel(ov, .018, 1 if low else 2, angle=.62, normal_weight=12)
+    ov["nibFamily"] = "emperor"
+    ov["nibOption"] = grind
+    ov["overfeed"] = True
+    return ov
+
+
+def make_music_nib(metal, shoulder, grind):
+    """Build true 3-Tine, Dual-Slit, Twin-Breather-Hole Pilot/Sailor Music Nib (100% manifold!)."""
+    stub = grind == "stub"
+    naginata = grind == "naginata"
+    ring_x = 8.18
+    radius = .30
+    hole_start = round(ring_x - radius, 5)
+    hole_end = round(ring_x + radius, 5)
+
+    xs_front = {.18, .35, .62, 1.05, 1.65, 2.4, 3.5, 4.8, 6.1, 7.25}
+    front_div = 42 if mode == "ultra" else (16 if low else 36)
+    xs_front.update(.18 + i * (hole_start - .18) / front_div for i in range(1, front_div))
+    hole_div = 34 if mode == "ultra" else (18 if low else 28)
+    for i in range(hole_div + 1):
+        t_h = i / hole_div
+        hx = hole_start + (hole_end - hole_start) * (0.5 - 0.5 * math.cos(math.pi * t_h))
+        xs_front.add(round(hx, 5))
+
+    xs_back = {
+        round(hole_end + .03, 5), round(hole_end + .08, 5), round(hole_end + .18, 5),
+        round(hole_end + .36, 5), 9.25, 10.1, 11.2, 12.3, 13.6, 15.0, 16.2, 17.3
+    }
+    back_div = 40 if mode == "ultra" else (26 if low else 36)
+    xs_back.update(hole_end + i * (17.3 - hole_end) / back_div for i in range(1, back_div + 1))
+
+    def dedup(vals):
+        out_x = []
+        for v in sorted(vals):
+            if not out_x or v - out_x[-1] > .005:
+                out_x.append(v)
+        return out_x
+
+    front_xs = [x for x in dedup(xs_front) if x < hole_end - .004]
+    back_xs = [hole_end] + [x for x in dedup(xs_back) if x > hole_end + .004]
+
+    n_outer = 13 if mode == "ultra" else (8 if low else 12)
+    n_mid = 9 if mode == "ultra" else (6 if low else 8)
+    n_total = 2 * n_outer + n_mid
+
+    def swaged_thick(x):
+        return .132 + .024 * min(1.0, max(0.0, (x - .5) / 11.5))
+
+    def section_half(x):
+        w_arch = outer_profile(nib_widths, x) * (1 + (shoulder - 1) * min(1.0, x / 3.8))
+        # Authentic wide music-nib forehead giving all 3 tines substantial structural shoulders
+        w_arch += (.52 if stub else .42) * max(0.0, 1.0 - x / 5.4)
+        if naginata:
+            w_arch += .08 * max(0.0, 1.0 - x / 3.2)
+        arch = .018 + .112 * x
+        return w_arch, arch
+
+    def z_curve(y_abs, w_arch, arch):
+        u = min(1.12, y_abs / max(w_arch, 1e-4))
+        return arch - (.050 + arch * .76) * (u * u * (.35 + .65 * u * u) ** .3)
+
+    def slit_center(x):
+        return .385 + .245 * min(1.0, max(0.0, x / hole_end))
+
+    def vent_r(x):
+        return math.sqrt(max(0.0, radius * radius - (x - ring_x) ** 2))
+
+    verts = []
+    faces = []
+
+    def add_v(pt):
+        idx = len(verts)
+        verts.append(pt)
+        return idx
+
+    # 1. Unified rear body from hole_end to tail (x = 17.3) with column splits at n_outer and n_outer + n_mid!
+    rear_rings = []
+    for x in back_xs:
+        w, arch = section_half(x)
+        th = swaged_thick(x)
+        t_tail = max(0.0, (x - hole_end) / (17.3 - hole_end))
+        ysplit = slit_center(hole_end) * (1.0 - t_tail) + (.32 * w) * t_tail
+        ys = []
+        for k in range(n_outer):
+            t = k / n_outer
+            ys.append(-w * (1.0 - t) - ysplit * t)
+        for k in range(n_mid):
+            t = k / n_mid
+            ys.append(-ysplit * (1.0 - 2.0 * t))
+        for k in range(n_outer + 1):
+            t = k / n_outer
+            ys.append(ysplit * (1.0 - t) + w * t)
+        top_row = [add_v((x, y, z_curve(abs(y), w, arch))) for y in ys]
+        bot_row = [add_v((x, y, z_curve(abs(y), w, arch) - th)) for y in reversed(ys)]
+        rear_rings.append(top_row + bot_row)
+
+    loop_len = 2 * (n_total + 1)
+    for r in range(len(rear_rings) - 1):
+        ra, rb = rear_rings[r], rear_rings[r + 1]
+        for i in range(loop_len):
+            j = (i + 1) % loop_len
+            faces.append((ra[i], ra[j], rb[j], rb[i]))
+
+    tail = rear_rings[-1]
+    tail_top = tail[:n_total + 1]
+    tail_bot = list(reversed(tail[n_total + 1:]))
+    for k in range(n_total):
+        faces.append((tail_top[k], tail_bot[k], tail_bot[k + 1], tail_top[k + 1]))
+
+    first_rear = rear_rings[0]
+    first_top = first_rear[:n_total + 1]
+    first_bot = list(reversed(first_rear[n_total + 1:]))
+
+    # 2. Three independent front tines seamlessly sharing the twin breather-hole rear poles!
+    def build_tine(y_bounds_fn, count, bridge_start):
+        tine_rings = []
+        for x in front_xs:
+            w, arch = section_half(x)
+            th = swaged_thick(x)
+            y0, y1 = y_bounds_fn(x, w)
+            ys = [y0 + (y1 - y0) * (k / count) for k in range(count + 1)]
+            top_pts = [add_v((x, y, z_curve(abs(y), w, arch))) for y in ys]
+            bot_pts = [add_v((x, y, z_curve(abs(y), w, arch) - th)) for y in reversed(ys)]
+            tine_rings.append(top_pts + bot_pts)
+        bridge_top = first_top[bridge_start:bridge_start + count + 1]
+        bridge_bot = list(reversed(first_bot[bridge_start:bridge_start + count + 1]))
+        tine_rings.append(bridge_top + bridge_bot)
+        t_loop = 2 * (count + 1)
+        for r in range(len(tine_rings) - 1):
+            ra, rb = tine_rings[r], tine_rings[r + 1]
+            for i in range(t_loop):
+                j = (i + 1) % t_loop
+                faces.append((ra[i], ra[j], rb[j], rb[i]))
+        tip_ring = tine_rings[0]
+        tip_top = tip_ring[:count + 1]
+        tip_bot = list(reversed(tip_ring[count + 1:]))
+        for k in range(count):
+            faces.append((tip_top[k], tip_top[k + 1], tip_bot[k + 1], tip_bot[k]))
+
+    def slit_w(x):
+        return max(.012 + max(0.0, 1.0 - x / 3.4) * .008, vent_r(x))
+
+    build_tine(lambda x, w: (-w, -(slit_center(x) + slit_w(x))), n_outer, 0)
+    build_tine(lambda x, w: (-(slit_center(x) - slit_w(x)), +(slit_center(x) - slit_w(x))), n_mid, n_outer)
+    build_tine(lambda x, w: (+(slit_center(x) + slit_w(x)), +w), n_outer, n_outer + n_mid)
+
+    blade = mesh(f"Music {grind} nib", verts, faces, metal, "nib")
+    bevel(blade, .014, 1 if low else 2, angle=.52, normal_weight=10)
+    blade["nibFamily"] = "music"
+    blade["nibFace"] = True
+    blade["nibOption"] = grind
+
+    build_tipping_alloy("music", grind, music=True)
 
 
 def make_nib(family, metal, shoulder, grind):
@@ -395,22 +767,31 @@ def make_nib(family, metal, shoulder, grind):
     - 'classic': #8/#9 wide-shoulder luxury nib (Montblanc 149 / Sailor 21K / Pelikan M800 silhouette)
     - 'falcon': Pilot Custom 743 <FA> Falcon flex nib with signature scalloped shoulder waist cutouts
     - 'century': Platinum #3776 Century nib with true 3D pierced heart-shaped breather hole
+    - 'crescent': Visconti Dreamtouch nib with true 3D pierced crescent-moon breather hole
+    - 'music': Pilot / Sailor 3-tine dual-slit twin-breather-hole music nib
+    - 'emperor': Sailor King Eagle / Emperor oversized nib with sculpted 3D arched gold overfeed reservoir tab
     - 'industrial': Streamlined narrow-shoulder precision nib (Parker 51 / Lamy 2000 / Hero 100)
     Plus 3 authentic welded iridium tipping grinds: 'round', 'stub', and 'naginata' (curved katana keel)."""
+    if family == "music":
+        make_music_nib(metal, shoulder, grind)
+        return
+
     stub = grind == "stub"
     naginata = grind == "naginata"
     is_falcon = family == "falcon"
     is_century = family == "century"
+    is_crescent = family == "crescent"
+    is_emperor = family == "emperor"
 
-    ring_x = 8.18 if is_century else (8.32 if is_falcon else (8.22 if family == "classic" else 8.15))
-    radius = .36 if family == "industrial" else (.52 if is_century else .46)
-    hole_start = round(7.42 if is_century else (ring_x - radius), 5)
-    hole_end = round(8.76 if is_century else (ring_x + radius), 5)
+    ring_x = 8.18 if is_century else (8.05 if is_crescent else (8.32 if is_falcon else (8.22 if family in ("classic", "emperor") else 8.15)))
+    radius = .36 if family == "industrial" else (.59 if is_crescent else (.52 if is_century else .46))
+    hole_start = round(7.42 if is_century else (7.46 if is_crescent else (ring_x - radius)), 5)
+    hole_end = round(8.76 if is_century else (8.64 if is_crescent else (ring_x + radius)), 5)
 
     xs_front = {.18, .35, .62, 1.05, 1.65, 2.4, 3.5, 4.8, 6.1, 7.15}
-    front_div = 36 if mode == "ultra" else (16 if low else 42)
+    front_div = 46 if mode == "ultra" else (16 if low else 42)
     xs_front.update(.18 + i * (hole_start - .18) / front_div for i in range(1, front_div))
-    hole_div = 20 if low else 30
+    hole_div = 38 if mode == "ultra" else (20 if low else 30)
     for i in range(hole_div + 1):
         t_h = i / hole_div
         hx = hole_start + (hole_end - hole_start) * (0.5 - 0.5 * math.cos(math.pi * t_h))
@@ -422,7 +803,7 @@ def make_nib(family, metal, shoulder, grind):
         9.35, 9.75, 10.15, 10.55, 10.95, 11.35, 11.55, 11.75, 12.15, 12.55, 12.95, 13.35, 13.75,
         14.5, 15.9, 17.3
     }
-    back_div = 30 if mode == "ultra" else (16 if low else 36)
+    back_div = 40 if mode == "ultra" else (16 if low else 36)
     xs_back.update(hole_end + i * (17.3 - hole_end) / back_div for i in range(1, back_div + 1))
 
     def dedup(vals):
@@ -436,11 +817,10 @@ def make_nib(family, metal, shoulder, grind):
     front_xs = [x for x in dedup(xs_front) if x < hole_end - .004]
     back_xs = [hole_end] + [x for x in dedup(xs_back) if x > hole_end + .004]
 
-    across = 13 if mode == "ultra" else (8 if low else 14)
+    across = 15 if mode == "ultra" else (10 if low else 14)
 
     def swaged_thick(x):
-        # Real high-karat gold nibs are swaged thinner toward the front tines for springiness and thicker at the shank.
-        return .128 + .024 * min(1.0, max(0.0, (x - .5) / 11.5))
+        return .126 + .026 * min(1.0, max(0.0, (x - .5) / 11.5))
 
     def section_half(x):
         w_arch = outer_profile(nib_widths, x) * (1 + (shoulder - 1) * min(1.0, x / 3.8))
@@ -450,39 +830,44 @@ def make_nib(family, metal, shoulder, grind):
             w_arch += .11 * max(0.0, 1.0 - x / 3.2)
         w = w_arch
         if is_falcon:
-            # Pilot Custom 743 <FA> signature semi-circular stress-relief cutouts punched out of both shoulders!
             xc, span = 11.55, 2.15
             u = (x - xc) / span
             if abs(u) < 1.0:
-                # Smooth C2 entry with deep curved waist indent
                 s_env = (1.0 - u * u)
-                w -= 1.04 * (s_env ** 1.15)
+                w -= 1.08 * (s_env ** 1.15)
         arch = .018 + .112 * x
         return w, w_arch, arch
 
     def z_curve(y_abs, w_arch, arch):
-        # Mandrel-stamped C2 crown evaluated against w_arch so side cutouts stay on the true cylindrical shell above the feed!
         u = min(1.12, y_abs / max(w_arch, 1e-4))
         return arch - (.050 + arch * .76) * (u * u * (.35 + .65 * u * u)**.3)
 
-    def rear_x_shift(x_base, y_abs):
-        if not is_century:
-            return x_base
-        # Platinum #3776 Heart Breather Hole upper central cleft cusp dipping forward into the heart lobes!
-        fade_x = max(0.0, 1.0 - (x_base - hole_end) / .52)
-        if fade_x <= 0.0:
-            return x_base
-        cleft = max(0.0, 1.0 - (y_abs / .38) ** 2)
-        return x_base - .25 * (cleft ** 1.65) * (fade_x ** 1.35)
+    def warp_x(x_base, y_abs, is_rear=False):
+        if is_crescent:
+            # Silky C-infinity diffeomorphism (dX/ds >= 0.78 > 0 everywhere) carving crease-free Visconti Crescent-Moon hole!
+            h_env = math.exp(-(((x_base - hole_end) / 1.48) ** 2))
+            center_indent = -.36 * math.exp(-((y_abs / .44) ** 2))
+            horn_pull = +.20 * math.exp(-(((y_abs - .68) / .46) ** 2))
+            return x_base + h_env * (center_indent + horn_pull)
+        if is_century and is_rear:
+            fade_x = max(0.0, 1.0 - (x_base - hole_end) / .52)
+            if fade_x <= 0.0:
+                return x_base
+            cleft = max(0.0, 1.0 - (y_abs / .38) ** 2)
+            return x_base - .25 * (cleft ** 1.65) * (fade_x ** 1.35)
+        return x_base
 
     def vent_half_width(x):
         if is_century:
-            # Parametric heart breather hole: crisp V-apex at hole_start (7.42), wide twin lobes at x~8.32, rounding to 0 at hole_end (8.76)
             if x <= hole_start or x >= hole_end:
                 return 0.0
             t = (x - hole_start) / (hole_end - hole_start)
-            # Asymmetric heart lobe: convex taper from tip (t=0) to wide lobe peak (t=0.68), rounded top arch to t=1
             return .62 * (t ** .78) * ((1.0 - t) ** .46) / ((.68 ** .78) * (.32 ** .46))
+        if is_crescent:
+            if x <= hole_start or x >= hole_end:
+                return 0.0
+            t = (x - hole_start) / (hole_end - hole_start)
+            return .66 * (t ** .70) * ((1.0 - t) ** .50) / ((.58 ** .70) * (.42 ** .50))
         return math.sqrt(max(0.0, radius * radius - (x - ring_x) ** 2))
 
     verts = []
@@ -502,13 +887,15 @@ def make_nib(family, metal, shoulder, grind):
         bot_row = []
         for k in range(-across, across + 1):
             y = w * (k / across)
-            xp = rear_x_shift(x, abs(y))
-            zt = z_curve(abs(y), w_arch, arch)
+            xp = warp_x(x, abs(y), is_rear=True)
+            _, wa_p, arch_p = section_half(xp) if is_crescent else (w, w_arch, arch)
+            zt = z_curve(abs(y), wa_p, arch_p)
             top_row.append(add_v((xp, y, zt)))
         for k in range(across, -across - 1, -1):
             y = w * (k / across)
-            xp = rear_x_shift(x, abs(y))
-            zt = z_curve(abs(y), w_arch, arch)
+            xp = warp_x(x, abs(y), is_rear=True)
+            _, wa_p, arch_p = section_half(xp) if is_crescent else (w, w_arch, arch)
+            zt = z_curve(abs(y), wa_p, arch_p)
             bot_row.append(add_v((xp, y, zt - th)))
         rear_rings.append(top_row + bot_row)
 
@@ -519,7 +906,6 @@ def make_nib(family, metal, shoulder, grind):
             j = (i + 1) % loop_len
             faces.append((ra[i], ra[j], rb[j], rb[i]))
 
-    # Rear tail cap at x = 17.3
     tail = rear_rings[-1]
     tail_top = tail[:2 * across + 1]
     tail_bot = list(reversed(tail[2 * across + 1:]))
@@ -537,7 +923,6 @@ def make_nib(family, metal, shoulder, grind):
         for x in front_xs:
             w, w_arch, arch = section_half(x)
             th = swaged_thick(x)
-            # Fine laser/saw capillary slit narrowing gracefully toward the iridium tipping pad
             slit = .013 + max(0.0, 1.0 - x / 3.4) * .009
             vent = vent_half_width(x)
             inside = max(slit, vent)
@@ -548,14 +933,18 @@ def make_nib(family, metal, shoulder, grind):
                 t = k / across
                 y_abs = inside * ((1.0 - t) ** 1.85) + w * t
                 y = sign * y_abs
-                zt = z_curve(y_abs, w_arch, arch)
-                top_pts.append(add_v((x, y, zt)))
+                xp = warp_x(x, y_abs, is_rear=False)
+                _, wa_p, arch_p = section_half(xp) if is_crescent else (w, w_arch, arch)
+                zt = z_curve(y_abs, wa_p, arch_p)
+                top_pts.append(add_v((xp, y, zt)))
             for k in reversed(list(ks)):
                 t = k / across
                 y_abs = inside * ((1.0 - t) ** 1.85) + w * t
                 y = sign * y_abs
-                zt = z_curve(y_abs, w_arch, arch)
-                bot_pts.append(add_v((x, y, zt - th)))
+                xp = warp_x(x, y_abs, is_rear=False)
+                _, wa_p, arch_p = section_half(xp) if is_crescent else (w, w_arch, arch)
+                zt = z_curve(y_abs, wa_p, arch_p)
+                bot_pts.append(add_v((xp, y, zt - th)))
             tine_rings.append(top_pts + bot_pts)
 
         if sign > 0:
@@ -579,71 +968,14 @@ def make_nib(family, metal, shoulder, grind):
             faces.append((tip_top[k], tip_top[k + 1], tip_bot[k + 1], tip_bot[k]))
 
     blade = mesh(f"{family.title()} {grind} nib", verts, faces, metal, "nib")
-    bevel(blade, .015, 1 if low else 2, angle=.52, normal_weight=10)
+    bevel(blade, .015, 1 if low else 2, angle=.72 if is_crescent else .58, normal_weight=10)
     blade["nibFamily"] = family
     blade["nibFace"] = True
     blade["nibOption"] = grind
 
-    # 3. Slit-bisected welded platinum-iridium tipping alloy (exact X=0 contact origin preserved!).
-    if naginata:
-        # Sailor Naginata Togi elongated curved scimitar/knife-edge tipping!
-        pellet_rings = [
-            (0.0, .048), (.03, .132), (.09, .206), (.20, .258), (.36, .282),
-            (.55, .274), (.76, .236), (.98, .178), (1.18, .106), (1.32, .042)
-        ]
-    else:
-        pellet_rings = [
-            (0.0, .052), (.025, .135), (.08, .202), (.17, .244), (.30, .258),
-            (.45, .240), (.62, .196), (.80, .136), (.98, .078), (1.10, .036)
-        ]
-    semi = 17 if low else 32
-    slit_gap = .0085
-    p_verts = []
-    p_faces = []
-    for sign in (-1, 1):
-        base_idx = len(p_verts)
-        for x, r in pellet_rings:
-            for i in range(semi + 1):
-                a = -math.pi / 2 + math.pi * i / semi
-                cos_a = math.cos(a)
-                sin_a = math.sin(a)
-                if naginata:
-                    # Narrower lateral knife-blade with pronounced V-keel writing belly
-                    wy = .92 * r * (cos_a ** 1.18)
-                    keel = 1.42 * (1.0 - .32 * cos_a) if sin_a < 0 else .74
-                    wz = keel * r * sin_a
-                    pad_z = -.062 * math.sin(math.pi / 2 * min(1.0, x / .48)) - .038 * max(0.0, (x - .48) / .84)
-                else:
-                    wy = (2.06 if stub else 1.02) * r * cos_a
-                    wz = (.68 if stub else (.78 if sin_a > 0 else 1.06)) * r * sin_a
-                    pad_z = -.046 * math.sin(math.pi / 2 * min(1.0, x / .34)) - .044 * max(0.0, (x - .34) / .76)
-                y = sign * (slit_gap + wy)
-                z = wz + pad_z
-                p_verts.append((x, y, z))
-        stride = semi + 1
-        rows_p = len(pellet_rings)
-        for r in range(rows_p - 1):
-            for i in range(stride):
-                j = (i + 1) % stride
-                a0 = base_idx + r * stride + i
-                a1 = base_idx + r * stride + j
-                b1 = base_idx + (r + 1) * stride + j
-                b0 = base_idx + (r + 1) * stride + i
-                p_faces.append((a0, a1, b1, b0) if sign > 0 else (a0, b0, b1, a1))
-        front_cap = [base_idx + i for i in range(stride)]
-        back_cap = [base_idx + (rows_p - 1) * stride + i for i in range(stride)]
-        if sign > 0:
-            p_faces.append(tuple(reversed(front_cap)))
-            p_faces.append(tuple(back_cap))
-        else:
-            p_faces.append(tuple(front_cap))
-            p_faces.append(tuple(reversed(back_cap)))
-
-    tip = mesh(f"{family.title()} {grind} tipping", p_verts, p_faces, pellet, "nib")
-    add_weighted_normal(tip)
-    tip["nibFamily"] = family
-    tip["nibOption"] = grind
-    tip["contact"] = True
+    build_tipping_alloy(family, grind, music=False)
+    if is_emperor:
+        make_emperor_overfeed(metal, shoulder, grind)
 
 
 for family, metal, shoulder in (
@@ -651,6 +983,9 @@ for family, metal, shoulder in (
     ("classic", gold, 1.12),
     ("falcon", gold, 1.12),
     ("century", gold, 1.09),
+    ("crescent", gold, 1.11),
+    ("music", gold, 1.14),
+    ("emperor", gold, 1.15),
 ):
     for grind in ("round", "stub", "naginata"):
         make_nib(family, metal, shoulder, grind)
@@ -725,6 +1060,11 @@ surface("ClassicBarrel", [
     (129.93, 1.85), (130.17, .74), (130.21, .20), (129.48, .21), (128.83, 2.18),
     (124.8, 3.73), (107.0, 4.72), (69.0, 4.91), (49.12, 4.73), (49.0, 5.12)
 ], body, "body", hollow=True)
+# Piston blind-cap gold trim ring near barrel tail (Montblanc 149 / Pelikan M800 piston-knob detail).
+surface("ClassicPistonRing", [
+    (114.88, 5.48), (114.94, 5.69), (115.02, 5.75), (115.46, 5.73), (115.54, 5.67), (115.60, 5.46),
+    (115.60, 5.36), (114.88, 5.36)
+], gold_trim, "body", n=40 if low else 120, hollow=True)
 # Recessed front nib bore gives real wall thickness around the nib/feed socket instead of a flat plug.
 surface("ClassicSection", [
     (16.35, 2.88), (15.86, 3.08), (15.72, 3.28), (15.70, 3.50), (15.78, 3.76), (15.92, 3.96),
@@ -732,6 +1072,11 @@ surface("ClassicSection", [
     (30.0, 4.06), (37.0, 4.49), (42.7, 4.96), (43.75, 5.11), (44.82, 5.36), (45.05, 5.38),
     (48.4, 5.47), (49.26, 5.41)
 ], body, "grip", n=38 if low else 128)
+# Precision front gold bezel collar framing the emerging nib & ebonite feed.
+surface("ClassicNibCollar", [
+    (15.78, 3.82), (15.86, 4.06), (15.98, 4.14), (16.40, 4.14), (16.52, 4.05), (16.58, 3.84),
+    (16.58, 3.66), (15.78, 3.66)
+], gold_trim, "grip", n=44 if low else 120, hollow=True)
 surface("ClassicSectionTrim", [
     (43.76, 5.10), (43.84, 5.22), (43.96, 5.27), (44.58, 5.36), (44.72, 5.37), (44.80, 5.28)
 ], gold_trim, "grip", n=44 if low else 120)
@@ -760,7 +1105,45 @@ surface("ClassicCrown", [
     (164.88, 4.17), (165.50, 3.25), (165.86, 2.25), (166.06, 1.25), (166.15, .52), (166.17, .14)
 ], capmat, "crown")
 
-for name, pos, width, radius in (("wide", 102.1, 2.0, 7.23), ("fine", 105.15, .44, 7.29), ("crown", 160.75, .46, 6.14)):
+# Sculpted 6-pointed Alpine snowcap ivory resin star emblem flush-inlaid on ClassicCrown apex!
+star_segs = 96 if low else 144
+star_verts = []
+star_faces = []
+def star_r(ang):
+    # Broad rounded Alpine snowcap petals + sleek valleys using 2nd harmonic shaping
+    return 1.66 + .58 * math.cos(6 * ang) - .11 * math.cos(12 * ang)
+def star_x(rad):
+    return 166.205 - .065 * rad * rad
+# Smooth spherical dome rings eliminate center pole pinch and keep petal tips glassy-smooth
+star_rings = [(.12, .022), (.38, .022), (.70, .021), (.91, .018), (.98, .006), (1.0, -.038), (.95, -.14)]
+for s_scale, x_off in star_rings:
+    for i in range(star_segs):
+        ang = 2 * math.pi * i / star_segs
+        rad = star_r(ang) * s_scale
+        star_verts.append((star_x(rad) + x_off, rad * math.cos(ang), rad * math.sin(ang)))
+for row in range(len(star_rings) - 1):
+    for i in range(star_segs):
+        j = (i + 1) % star_segs
+        star_faces.append((row * star_segs + i, row * star_segs + j, (row + 1) * star_segs + j, (row + 1) * star_segs + i))
+c_top = len(star_verts)
+star_verts.append((star_x(0.0) + .023, 0.0, 0.0))
+c_bot = len(star_verts)
+star_verts.append((star_x(0.0) - .14, 0.0, 0.0))
+for i in range(star_segs):
+    j = (i + 1) % star_segs
+    star_faces.append((c_top, j, i))
+    b0 = (len(star_rings) - 1) * star_segs
+    star_faces.append((c_bot, b0 + i, b0 + j))
+crown_star = mesh("ClassicCrownStar", star_verts, star_faces, crown_ivory, "crown")
+add_weighted_normal(crown_star, weight=80)
+
+# Authentic Triple Cap Band (lower fine + wide center + upper fine) + crown clip ring.
+for name, pos, width, radius in (
+    ("lower", 101.20, .42, 7.18),
+    ("wide", 102.12, 1.98, 7.26),
+    ("fine", 104.62, .42, 7.29),
+    ("crown", 160.75, .46, 6.14),
+):
     surface("ClassicCapRing " + name, [
         (pos, radius - .24), (pos + .05, radius - .04), (pos + .11, radius),
         (pos + width - .11, radius), (pos + width - .05, radius - .04), (pos + width, radius - .23),
@@ -786,8 +1169,12 @@ for obj in parts[start:]:
     obj["variant"] = "classic"
     if obj.name.startswith("ClassicCapRing"):
         obj["overlay"] = "cap-trim"
-    if obj.name in ("ClassicSectionTrim", "ClassicSectionThread"):
+    if obj.name in ("ClassicSectionTrim", "ClassicSectionThread", "ClassicNibCollar"):
         obj["overlay"] = "grip-trim"
+    if obj.name == "ClassicPistonRing":
+        obj["overlay"] = "body-trim"
+    if obj.name == "ClassicCrownStar":
+        obj["overlay"] = "crown-inlay"
 
 for obj in parts:
     if obj["module"] == "ring":
@@ -877,25 +1264,92 @@ def write_glb():
 
 if mode == "ultra":
     import numpy as np
-    size = 1024
-    yy, xx = np.mgrid[0:size, 0:size].astype(np.float32) / size
-    # Horological Guilloche barleycorn wave + satin micro-grain heightfield
-    wave1 = np.sin(xx * 2 * 3.14159265 * 64 + np.sin(yy * 2 * 3.14159265 * 24) * 1.35)
-    wave2 = np.cos(yy * 2 * 3.14159265 * 48 + np.cos(xx * 2 * 3.14159265 * 32) * 1.15)
-    rng = np.random.default_rng(2026)
-    micro = rng.normal(size=(size, size)).astype(np.float32) * 0.14
-    h = 0.52 * wave1 * wave2 + 0.28 * np.sin((xx + yy) * 2 * 3.14159265 * 96) + micro
-    dx = (np.roll(h, -1, 1) - np.roll(h, 1, 1)) * 0.42
-    dy = (np.roll(h, -1, 0) - np.roll(h, 1, 0)) * 0.42
-    normals = np.stack((-dx, -dy, np.ones_like(dx)), axis=-1)
-    normals /= np.linalg.norm(normals, axis=-1, keepdims=True)
-    pixels = np.ones((size, size, 4), dtype=np.float32)
-    pixels[:, :, :3] = 0.5 + 0.5 * normals
-    tile = bpy.data.images.new("Guilloche2K", width=size, height=size, alpha=True, is_data=True)
-    tile.pixels.foreach_set(pixels.ravel())
-    tile.filepath_raw = str(out / "guilloche-normal-2k.png")
-    tile.file_format = "PNG"
-    tile.save()
+
+    def save_png_rgba(name, width, height, rgba_float):
+        img = bpy.data.images.new(name, width=width, height=height, alpha=True, is_data=True)
+        img.pixels.foreach_set(np.clip(rgba_float, 0.0, 1.0).astype(np.float32).ravel())
+        img.filepath_raw = str(out / name)
+        img.file_format = "PNG"
+        img.save()
+        bpy.data.images.remove(img)
+
+    # A. 2K (2048x2048) Horological Guilloche Barleycorn Alloy Normal Map
+    g_size = 2048
+    gy, gx = np.mgrid[0:g_size, 0:g_size].astype(np.float32) / g_size
+    pi2 = 2.0 * 3.14159265
+    wave1 = np.sin(gx * pi2 * 64.0 + np.sin(gy * pi2 * 24.0) * 1.35)
+    wave2 = np.cos(gy * pi2 * 48.0 + np.cos(gx * pi2 * 32.0) * 1.15)
+    rng = np.random.default_rng(202602)
+    micro_g = rng.normal(size=(g_size, g_size)).astype(np.float32) * 0.12
+    gh = 0.52 * wave1 * wave2 + 0.28 * np.sin((gx + gy) * pi2 * 96.0) + micro_g
+    gdx = (np.roll(gh, -1, 1) - np.roll(gh, 1, 1)) * 0.44
+    gdy = (np.roll(gh, -1, 0) - np.roll(gh, 1, 0)) * 0.44
+    gnorm = np.stack((-gdx, -gdy, np.ones_like(gdx)), axis=-1)
+    gnorm /= np.linalg.norm(gnorm, axis=-1, keepdims=True)
+    gpix = np.ones((g_size, g_size, 4), dtype=np.float32)
+    gpix[:, :, :3] = 0.5 + 0.5 * gnorm
+    save_png_rgba("guilloche-normal-2k.png", g_size, g_size, gpix)
+
+    # B. 4K (4096x2048) Cold-Rolled Drawn-Gold Nib Metallurgy Normal & Roughness PBR Maps
+    nw, nh = 4096, 2048
+    ny = np.linspace(0.0, 1.0, nh, endpoint=False, dtype=np.float32)[:, None]
+    nx = np.linspace(0.0, 1.0, nw, endpoint=False, dtype=np.float32)[None, :]
+
+    # Real 14K/18K/21K rolled gold nib physics:
+    # 1) Fine longitudinal rolling-mill draw lines running axially along X (varying across Y)
+    #    Strongest along the central crown spine (|v - 0.5| < 0.24), polishing out into liquid-mirror wings on shoulders!
+    crown_env = np.exp(-((np.abs(ny - 0.5) / 0.24) ** 2.4)).astype(np.float32)
+    tip_polish = np.clip((nx - 0.10) / 0.16, 0.22, 1.0).astype(np.float32)
+
+    # Multi-harmonic cold-rolled longitudinal hairlines (1D bands stretched along X with gentle organic wander)
+    row_noise1 = rng.normal(size=(nh, 64)).astype(np.float32)
+    # Upsample smoothly along X (64 -> 4096) so draw lines run continuously along the nib axis
+    xp = np.linspace(0.0, 63.0, nw, dtype=np.float32)
+    x0 = np.floor(xp).astype(np.int32)
+    x1 = np.minimum(63, x0 + 1)
+    xf = (xp - x0)[None, :]
+    axial_bands = row_noise1[:, x0] * (1.0 - xf) + row_noise1[:, x1] * xf
+
+    row_fine = rng.normal(size=(nh, 256)).astype(np.float32)
+    xp2 = np.linspace(0.0, 255.0, nw, dtype=np.float32)
+    k0 = np.floor(xp2).astype(np.int32)
+    k1 = np.minimum(255, k0 + 1)
+    kf = (xp2 - k0)[None, :]
+    fine_hairlines = row_fine[:, k0] * (1.0 - kf) + row_fine[:, k1] * kf
+
+    # Subtle jeweler's rouge diagonal wheel buffing whispers + ultra-fine crystalline gold grain
+    buff_wave = (
+        0.35 * np.sin((nx * 420.0 + ny * 1850.0) * pi2)
+        + 0.25 * np.sin((nx * 610.0 - ny * 1620.0) * pi2)
+    ).astype(np.float32)
+    crystal = rng.normal(size=(nh, nw)).astype(np.float32) * 0.16
+
+    draw_strength = (0.32 + 0.68 * crown_env) * tip_polish
+    h_nib = (0.62 * axial_bands + 0.38 * fine_hairlines) * draw_strength + 0.08 * buff_wave + crystal * (0.35 + 0.65 * crown_env)
+
+    # Derivatives: dy is sharp across longitudinal draw lines (producing true anisotropic ribbon highlights along the nib!)
+    ndx = (np.roll(h_nib, -1, 1) - np.roll(h_nib, 1, 1)) * 0.026
+    ndy = (np.roll(h_nib, -1, 0) - np.roll(h_nib, 1, 0)) * 0.068
+    nnorm = np.stack((-ndx, -ndy, np.ones_like(ndx)), axis=-1)
+    nnorm /= np.linalg.norm(nnorm, axis=-1, keepdims=True)
+    npix = np.ones((nh, nw, 4), dtype=np.float32)
+    npix[:, :, :3] = 0.5 + 0.5 * nnorm
+    save_png_rgba("nib-metallurgy-normal-4k.png", nw, nh, npix)
+
+    # Correlated 4K Roughness Variance Map (0.5 = neutral; >0.5 brushed crown striation troughs; <0.5 mirror-buffed wings & tine tip!)
+    wing_mirror = (1.0 - crown_env) * (-0.20) - (1.0 - tip_polish) * 0.14
+    striation_var = np.clip((0.55 * axial_bands + 0.45 * fine_hairlines) * 0.14 * draw_strength + crystal * 0.06, -0.28, 0.28)
+    rough_norm = np.clip(0.5 + wing_mirror + striation_var, 0.08, 0.92)
+    rpix = np.ones((nh, nw, 4), dtype=np.float32)
+    rpix[:, :, 0] = rough_norm
+    rpix[:, :, 1] = rough_norm
+    rpix[:, :, 2] = rough_norm
+    save_png_rgba("nib-metallurgy-roughness-4k.png", nw, nh, rpix)
+
+    # Log nib-only triangle count for verification
+    nib_tris = sum(len(o.data.polygons) for o in parts if o.get("module") == "nib")
+    print(f"ULTRA NIB GEOMETRY TOTAL POLYGONS ACROSS 7 FAMILIES: {nib_tris:,}")
+
     write_glb()
     sys.exit(0)
 if low:

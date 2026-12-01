@@ -1,19 +1,21 @@
 {
   "schemaVersion": 1,
   "id": "pkg-github-ultra-stationery-3d",
-  "title": "至臻精工 · 超高精度钢笔与真实文具总成 (Ultra HD)",
-  "version": "1.0.0",
+  "title": "至臻精工 · 4K冲压金尖与高精度文具总成 (Ultra Nib v2)",
+  "version": "2.0.0",
+  "author": "ffeeka14-prog · GitHub Open Mod",
+  "category": "model3d",
   "targetApp": "huoyeben-plus >= 0.2.1f",
   "license": "MIT AND CC0-1.0",
-  "totalBytes": 34957898,
-  "totalMegabytes": 33.34,
+  "totalBytes": 83940461,
+  "totalMegabytes": 80.05,
   "nibFeelCompatible": true,
   "assets": [
     {
       "path": "ultra-stationery/folio-01.glb",
       "file": "folio-01.glb",
-      "sizeBytes": 26039420,
-      "sha256": "8b6694c03d0d7809b822b622efb3997636f65c4409c0e6b4b90b2620eb03cc4d"
+      "sizeBytes": 49951940,
+      "sha256": "8ddfed3a500f1145b7147dd551c8a6b1a957d881f7be881cbcd913193850fdd3"
     },
     {
       "path": "ultra-stationery/atelier.glb",
@@ -30,8 +32,30 @@
     {
       "path": "ultra-stationery/guilloche-normal-2k.png",
       "file": "guilloche-normal-2k.png",
-      "sizeBytes": 2652842,
-      "sha256": "6337b5a638ff82b99f5fa783f097bf521454147df8897e5938224e1dec2d2681"
+      "sizeBytes": 10019112,
+      "sha256": "2783d10c51510d995ebd7242331b4db4f89a439e35c101c5cc5395c652e08a4a"
+    },
+    {
+      "path": "ultra-stationery/nib-metallurgy-normal-4k.png",
+      "file": "nib-metallurgy-normal-4k.png",
+      "sizeBytes": 9941053,
+      "sha256": "3be4e3f4daf5591b6a32dee11f140ec7798730ee49db60304694899dfba96e98"
+    },
+    {
+      "path": "ultra-stationery/nib-metallurgy-roughness-4k.png",
+      "file": "nib-metallurgy-roughness-4k.png",
+      "sizeBytes": 7762720,
+      "sha256": "a6cfe2d96af43453cb01694cf276d2afe9046bb2d9b69f47d191103dc262af76"
     }
-  ]
+  ],
+  "contributes": {
+    "models3d": {
+      "folio-01.glb": "ultra-stationery/folio-01.glb",
+      "atelier.glb": "ultra-stationery/atelier.glb",
+      "retractable.glb": "ultra-stationery/retractable.glb",
+      "alloyNormalMap": "ultra-stationery/guilloche-normal-2k.png",
+      "nibNormalMap": "ultra-stationery/nib-metallurgy-normal-4k.png",
+      "nibRoughnessMap": "ultra-stationery/nib-metallurgy-roughness-4k.png"
+    }
+  }
 }
