@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "pkg-github-ultra-stationery-3d",
+  "title": "至臻精工 · 超高精度钢笔与真实文具总成 (Ultra HD)",
+  "version": "1.0.0",
+  "targetApp": "huoyeben-plus >= 0.2.1f",
+  "license": "MIT AND CC0-1.0",
+  "totalBytes": 34957898,
+  "totalMegabytes": 33.34,
+  "nibFeelCompatible": true,
+  "assets": [
+    {
+      "path": "ultra-stationery/folio-01.glb",
+      "file": "folio-01.glb",
+      "sizeBytes": 26039420,
+      "sha256": "8b6694c03d0d7809b822b622efb3997636f65c4409c0e6b4b90b2620eb03cc4d"
+    },
+    {
+      "path": "ultra-stationery/atelier.glb",
+      "file": "atelier.glb",
+      "sizeBytes": 2502544,
+      "sha256": "4b13650252c6f9fbcd92bc2c4d29a9d6fe2b653373eec8ecea73f7ad62eafd31"
+    },
+    {
+      "path": "ultra-stationery/retractable.glb",
+      "file": "retractable.glb",
+      "sizeBytes": 3763092,
+      "sha256": "87a80ad1c4eb3680dedcae1fd7adf4a4d9c4f4b39d9a944f9d0ddb8cc0c18b69"
+    },
+    {
+      "path": "ultra-stationery/guilloche-normal-2k.png",
+      "file": "guilloche-normal-2k.png",
+      "sizeBytes": 2652842,
+      "sha256": "6337b5a638ff82b99f5fa783f097bf521454147df8897e5938224e1dec2d2681"
+    }
+  ]
+}
