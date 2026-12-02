@@ -1,4 +1,4 @@
-"""Build the v2.0.0 Ultra-HD Nib-Focused Open-Source Stationery Mod Bundle for Huoyeben+ (活页本+).
+"""Build the v2.0.1 Ultra-HD Nib-Focused Open-Source Stationery Mod Bundle for Huoyeben+ (活页本+).
 Generates macro-cinema-subdivision GLB models (folio-01.glb with >15MB ultra-dense 7-family nib & iridium tipping meshes,
 atelier.glb, retractable.glb) + 4K Horological Nib Cold-Rolled Gold Metallurgy Normal & Roughness PBR maps + 2K Guilloche map,
 preserving 100% compatibility with all Master Nib-Feel Units & UV engraving coordinates!
@@ -44,12 +44,51 @@ replacements = [
     ('hole_div = 20 if low else 30', 'hole_div = 38 if mode == "ultra" else (20 if low else 30)'),
     ('back_div = 16 if low else 36', 'back_div = 40 if mode == "ultra" else (16 if low else 36)'),
     ('across = 10 if low else 14', 'across = 15 if mode == "ultra" else (10 if low else 14)'),
+    ('(.18, .205), (.55, .295), (2.0, .585), (4.8, 1.38), (7.6, 2.43),',
+     '(.18, .205), (.55, .265), (2.0, .505), (4.8, 1.36), (7.6, 2.77),'),
+    ('(10.4, 3.17), (12.3, 3.26), (14.5, 3.03), (17.3, 2.75)',
+     '(9.4, 3.34), (10.6, 3.46), (12.3, 3.32), (14.5, 2.96), (17.3, 2.75)'),
+    ('degen = [f for f in bm.faces if f.calc_area() < 1e-11]',
+     'degen = [f for f in bm.faces if f.calc_area() < (1e-14 if obj.get("nibFamily") == "century" else 1e-11)]'),
+
+    # A stamped shoulder rolls down along its outer edge, widening the reflection
+    # on the crown while keeping the slit, tipping weld and mounting rail seated.
+    ('return arch - (.050 + arch * .76) * (u * u * (.35 + .65 * u * u)**.3)',
+     'roll = max(0.0, (u - .68) / .32)\n'
+     '        edge_drop = (.018 + .045 * arch) * roll * roll\n'
+     '        return arch - (.050 + arch * .76) * (u * u * (.35 + .65 * u * u)**.3) - edge_drop'),
+    # A gold sheet folds into two rounded lobes above the pierced Century vent.
+    ('if is_century and is_rear:', 'if is_century:'),
+    ('(x_base - hole_end) / .52', 'abs(x_base - hole_end) / 1.10'),
+    ('return x_base - .25 * (cleft ** 1.65) * (fade_x ** 1.35)',
+     'return x_base - .32 * (cleft ** 1.65) * fade_x * fade_x * (3.0 - 2.0 * fade_x)'),
+    # Slightly round the punched edges of the vent and both slit lips.
+    ('bevel(blade, .015, 1 if low else 2, angle=.72 if is_crescent else .58, normal_weight=10)',
+     'if family != "century":\n'
+     '        bevel(blade, .015 if is_crescent else .022, 2, angle=.72 if is_crescent else .58, normal_weight=10)\n'
+     '    else:\n'
+     '        add_weighted_normal(blade, weight=10)'),
 ]
 
 folio_ultra = folio_src
 for target, repl in replacements:
     assert target in folio_ultra, f"Missing target in build_folio.py: {target}"
     folio_ultra = folio_ultra.replace(target, repl, 1)
+
+# The curved moon slot is cut against its original sheet outline. Keep the
+# calibrated shoulder at the two horns to avoid folding the inner cut wall.
+start = folio_ultra.index('    def section_half(x):', folio_ultra.index('def make_nib('))
+end = folio_ultra.index('    def warp_x', start)
+section = folio_ultra[start:end].replace(
+    'w_arch = outer_profile(nib_widths, x)',
+    'profile = crescent_widths if is_crescent else nib_widths\n        w_arch = outer_profile(profile, x)'
+).replace(' - edge_drop', ' - (0.0 if is_crescent else edge_drop)')
+crescent = '''    crescent_widths = [
+        (.18, .205), (.55, .295), (2.0, .585), (4.8, 1.38), (7.6, 2.43),
+        (10.4, 3.17), (12.3, 3.26), (14.5, 3.03), (17.3, 2.75),
+    ]
+'''
+folio_ultra = folio_ultra[:start] + crescent + section + folio_ultra[end:]
 
 ultra_export_block = '''if mode == "ultra":
     import numpy as np
@@ -106,19 +145,25 @@ ultra_export_block = '''if mode == "ultra":
     kf = (xp2 - k0)[None, :]
     fine_hairlines = row_fine[:, k0] * (1.0 - kf) + row_fine[:, k1] * kf
 
-    # Subtle jeweler's rouge diagonal wheel buffing whispers + ultra-fine crystalline gold grain
-    buff_wave = (
-        0.35 * np.sin((nx * 420.0 + ny * 1850.0) * pi2)
-        + 0.25 * np.sin((nx * 610.0 - ny * 1620.0) * pi2)
-    ).astype(np.float32)
-    crystal = rng.normal(size=(nh, nw)).astype(np.float32) * 0.16
-
-    draw_strength = (0.32 + 0.68 * crown_env) * tip_polish
-    h_nib = (0.62 * axial_bands + 0.38 * fine_hairlines) * draw_strength + 0.08 * buff_wave + crystal * (0.35 + 0.65 * crown_env)
-
-    # Derivatives: dy is sharp across longitudinal draw lines (producing true anisotropic ribbon highlights along the nib!)
-    ndx = (np.roll(h_nib, -1, 1) - np.roll(h_nib, 1, 1)) * 0.026
-    ndy = (np.roll(h_nib, -1, 0) - np.roll(h_nib, 1, 0)) * 0.068
+    # Fine lengthwise striations survive on the crown and fade at the hand-buffed
+    # shoulders. Filter along neighbouring rows to avoid pixel-scale sparkle.
+    soft_bands = (np.roll(axial_bands, 1, 0) + 2 * axial_bands + np.roll(axial_bands, -1, 0)) * .25
+    # UV domain is 18 x 8 mm. A few shallow curved polishing sweeps interrupt
+    # the draw lines without encoding a fixed lighting direction in the colour.
+    u_mm, v_mm = nx * 18, (ny - .5) * 8
+    wing = 1 - crown_env
+    draw_strength = (.24 + .76 * crown_env) * tip_polish
+    h_nib = (.73 * soft_bands + .27 * fine_hairlines) * draw_strength
+    sweep = np.zeros_like(h_nib)
+    for sign in (-1, 1):
+        for x0, y0, length, slope in ((3.2, .66, 1.25, .18), (7.8, 1.72, 1.65, .12),
+                                     (10.4, 2.38, 1.4, -.035), (13.8, 2.60, 1.12, -.06)):
+            local = u_mm - x0 - sign * .13
+            groove = sign * v_mm - y0 - slope * local + .013 * local ** 2
+            sweep += np.exp(-((local / length) ** 2) - (groove / .011) ** 2)
+    h_nib -= .32 * sweep
+    ndx = np.gradient(h_nib, axis=1) * .15
+    ndy = np.gradient(h_nib, axis=0) * .19
     nnorm = np.stack((-ndx, -ndy, np.ones_like(ndx)), axis=-1)
     nnorm /= np.linalg.norm(nnorm, axis=-1, keepdims=True)
     npix = np.ones((nh, nw, 4), dtype=np.float32)
@@ -126,9 +171,11 @@ ultra_export_block = '''if mode == "ultra":
     save_png_rgba("nib-metallurgy-normal-4k.png", nw, nh, npix)
 
     # Correlated 4K Roughness Variance Map (0.5 = neutral; >0.5 brushed crown striation troughs; <0.5 mirror-buffed wings & tine tip!)
-    wing_mirror = (1.0 - crown_env) * (-0.20) - (1.0 - tip_polish) * 0.14
-    striation_var = np.clip((0.55 * axial_bands + 0.45 * fine_hairlines) * 0.14 * draw_strength + crystal * 0.06, -0.28, 0.28)
-    rough_norm = np.clip(0.5 + wing_mirror + striation_var, 0.08, 0.92)
+    # Renderer interprets 128 as neutral roughness variation, then blends the
+    # result with the installed finish and the user-selected engraving relief.
+    wing_mirror = -.28 * wing - .10 * (1 - tip_polish)
+    striation_var = .105 * soft_bands * draw_strength + .06 * sweep
+    rough_norm = np.clip(.54 + wing_mirror + striation_var, .12, .80)
     rpix = np.ones((nh, nw, 4), dtype=np.float32)
     rpix[:, :, 0] = rough_norm
     rpix[:, :, 1] = rough_norm
@@ -139,6 +186,23 @@ ultra_export_block = '''if mode == "ultra":
     nib_tris = sum(len(o.data.polygons) for o in parts if o.get("module") == "nib")
     print(f"ULTRA NIB GEOMETRY TOTAL POLYGONS ACROSS 7 FAMILIES: {nib_tris:,}")
 
+    # The installed 0.2.1f renderer uses the default wide 149 blade. Clients
+    # that read named glTF morphs can also select the M800, 1911 and #15 dies.
+    # Profiles taper back to the shared iridium weld and the section mounting seat.
+    dies = {
+        "pelikanM800": [(.18,1), (2,1.03), (5,1.06), (8,.96), (10.6,.92), (13,.96), (15.7,1), (17.3,1)],
+        "sailor21k": [(.18,1), (2,.92), (5,.82), (8,.86), (10.6,.90), (13,.94), (15.7,1), (17.3,1)],
+        "pilot15": [(.18,1), (2,.91), (5,.87), (8,.93), (10.6,.94), (13,.98), (15.7,1), (17.3,1)],
+    }
+    for blade in parts:
+        if not blade.get("nibFace") or blade.get("nibFamily") != "classic":
+            continue
+        blade.shape_key_add(name="Basis")
+        for name, stations in dies.items():
+            key = blade.shape_key_add(name=name)
+            for vertex in key.data:
+                x = vertex.co.x / mm
+                vertex.co.y *= outer_profile(stations, max(.18, min(x, 17.3)))
     write_glb()
     sys.exit(0)
 if low:'''
@@ -164,9 +228,11 @@ ret_ultra = ret_src.replace(
 (SCRIPTS_OUT / "build_retractable_ultra.py").write_text(ret_ultra, encoding="utf-8")
 
 for script_name in ("build_folio_ultra.py", "build_atelier_ultra.py", "build_retractable_ultra.py"):
+    if "--folio-only" in sys.argv and script_name != "build_folio_ultra.py":
+        continue
     print(f"Building {script_name} in ultra mode...")
     subprocess.run(
-        [str(BLENDER), "-b", "--factory-startup", "-P", str(SCRIPTS_OUT / script_name), "--", str(DIST), "ultra"],
+        [str(BLENDER), "-b", "--factory-startup", "--python-exit-code", "1", "-P", str(SCRIPTS_OUT / script_name), "--", str(DIST), "ultra"],
         check=True,
     )
 
@@ -186,7 +252,7 @@ for fname in asset_files:
     data = fpath.read_bytes()
     sha = hashlib.sha256(data).hexdigest()
     sz = len(data)
-    assert sz < 49 * 1024 * 1024, f"{fname} ({sz / 1048576:.2f} MB) exceeds GitHub 50MB warning threshold!"
+    assert sz < 100 * 1024 * 1024, f"{fname} exceeds GitHub's single-file size limit"
     total_bytes += sz
     assets_meta.append({
         "path": f"ultra-stationery/{fname}",
@@ -200,7 +266,7 @@ manifest = {
     "schemaVersion": 1,
     "id": "pkg-github-ultra-stationery-3d",
     "title": "至臻精工 · 4K冲压金尖与高精度文具总成 (Ultra Nib v2)",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "author": "ffeeka14-prog · GitHub Open Mod",
     "category": "model3d",
     "targetApp": "huoyeben-plus >= 0.2.1f",
@@ -221,4 +287,4 @@ manifest = {
     },
 }
 (DIST / "manifest.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False), encoding="utf-8")
-print(f"TOTAL ULTRA v2.0.0 BUNDLE SIZE: {total_bytes / (1024 * 1024):.2f} MB")
+print(f"TOTAL ULTRA v2.0.1 BUNDLE SIZE: {total_bytes / (1024 * 1024):.2f} MB")

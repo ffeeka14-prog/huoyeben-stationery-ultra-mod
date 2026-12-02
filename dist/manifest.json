@@ -2,20 +2,20 @@
   "schemaVersion": 1,
   "id": "pkg-github-ultra-stationery-3d",
   "title": "至臻精工 · 4K冲压金尖与高精度文具总成 (Ultra Nib v2)",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "author": "ffeeka14-prog · GitHub Open Mod",
   "category": "model3d",
   "targetApp": "huoyeben-plus >= 0.2.1f",
   "license": "MIT AND CC0-1.0",
-  "totalBytes": 83940461,
-  "totalMegabytes": 80.05,
+  "totalBytes": 77465226,
+  "totalMegabytes": 73.88,
   "nibFeelCompatible": true,
   "assets": [
     {
       "path": "ultra-stationery/folio-01.glb",
       "file": "folio-01.glb",
-      "sizeBytes": 49951940,
-      "sha256": "8ddfed3a500f1145b7147dd551c8a6b1a957d881f7be881cbcd913193850fdd3"
+      "sizeBytes": 56074580,
+      "sha256": "faf2c5e48ff52f1dc7a0884606175d9cb43463d3dce3aef88a798ba1253e70c7"
     },
     {
       "path": "ultra-stationery/atelier.glb",
@@ -38,14 +38,14 @@
     {
       "path": "ultra-stationery/nib-metallurgy-normal-4k.png",
       "file": "nib-metallurgy-normal-4k.png",
-      "sizeBytes": 9941053,
-      "sha256": "3be4e3f4daf5591b6a32dee11f140ec7798730ee49db60304694899dfba96e98"
+      "sizeBytes": 3542252,
+      "sha256": "2b77de868e2a2380ac4b68f25ffd1c4b21785dd992448f6932b8b77faabff07a"
     },
     {
       "path": "ultra-stationery/nib-metallurgy-roughness-4k.png",
       "file": "nib-metallurgy-roughness-4k.png",
-      "sizeBytes": 7762720,
-      "sha256": "a6cfe2d96af43453cb01694cf276d2afe9046bb2d9b69f47d191103dc262af76"
+      "sizeBytes": 1563646,
+      "sha256": "f8f8bb8aa1e7b6b44721acafcc0f69f34d855a45f770c927359ab87006c5f55c"
     }
   ],
   "contributes": {
