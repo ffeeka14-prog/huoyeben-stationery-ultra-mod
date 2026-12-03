@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "pkg-preview-1911-21k",
+  "title": "写乐 1911 / 21K 双色镀层 · 隔离预览",
+  "version": "1.0.0",
+  "author": "ffeeka14-prog · GitHub Open Mod",
+  "category": "model3d",
+  "targetApp": "huoyeben-plus >= 0.2.1f",
+  "license": "MIT AND CC0-1.0",
+  "totalBytes": 77512330,
+  "totalMegabytes": 73.92,
+  "nibFeelCompatible": true,
+  "assets": [
+    {
+      "path": "preview-1911/folio-01.glb",
+      "sizeBytes": 56074580,
+      "sha256": "faf2c5e48ff52f1dc7a0884606175d9cb43463d3dce3aef88a798ba1253e70c7",
+      "url": "https://raw.githubusercontent.com/ffeeka14-prog/huoyeben-stationery-ultra-mod/9559cd036a29aee930a6cb617a216ec30dcc2a8d/dist/folio-01.glb"
+    },
+    {
+      "path": "ultra-stationery/atelier.glb",
+      "sizeBytes": 2502544,
+      "sha256": "4b13650252c6f9fbcd92bc2c4d29a9d6fe2b653373eec8ecea73f7ad62eafd31",
+      "url": "https://raw.githubusercontent.com/ffeeka14-prog/huoyeben-stationery-ultra-mod/9559cd036a29aee930a6cb617a216ec30dcc2a8d/dist/atelier.glb"
+    },
+    {
+      "path": "ultra-stationery/retractable.glb",
+      "sizeBytes": 3763092,
+      "sha256": "87a80ad1c4eb3680dedcae1fd7adf4a4d9c4f4b39d9a944f9d0ddb8cc0c18b69",
+      "url": "https://raw.githubusercontent.com/ffeeka14-prog/huoyeben-stationery-ultra-mod/9559cd036a29aee930a6cb617a216ec30dcc2a8d/dist/retractable.glb"
+    },
+    {
+      "path": "ultra-stationery/guilloche-normal-2k.png",
+      "sizeBytes": 10019112,
+      "sha256": "2783d10c51510d995ebd7242331b4db4f89a439e35c101c5cc5395c652e08a4a",
+      "url": "https://raw.githubusercontent.com/ffeeka14-prog/huoyeben-stationery-ultra-mod/9559cd036a29aee930a6cb617a216ec30dcc2a8d/dist/guilloche-normal-2k.png"
+    },
+    {
+      "path": "ultra-stationery/nib-metallurgy-normal-4k.png",
+      "sizeBytes": 3542252,
+      "sha256": "2b77de868e2a2380ac4b68f25ffd1c4b21785dd992448f6932b8b77faabff07a",
+      "url": "https://raw.githubusercontent.com/ffeeka14-prog/huoyeben-stationery-ultra-mod/9559cd036a29aee930a6cb617a216ec30dcc2a8d/dist/nib-metallurgy-normal-4k.png"
+    },
+    {
+      "path": "ultra-stationery/nib-metallurgy-roughness-4k.png",
+      "sizeBytes": 1563646,
+      "sha256": "f8f8bb8aa1e7b6b44721acafcc0f69f34d855a45f770c927359ab87006c5f55c",
+      "url": "https://raw.githubusercontent.com/ffeeka14-prog/huoyeben-stationery-ultra-mod/9559cd036a29aee930a6cb617a216ec30dcc2a8d/dist/nib-metallurgy-roughness-4k.png"
+    },
+    {
+      "path": "preview-1911/1911-color.png",
+      "url": "https://raw.githubusercontent.com/ffeeka14-prog/huoyeben-stationery-ultra-mod/9790c6fa6cf3fe270e0fcd0b7b6d6a6c2c859cf9/preview/1911/1911-color.png",
+      "sizeBytes": 24638,
+      "sha256": "0e1599c7628f9a9dff208683196c047c85ed65c2cacd22fbf46b962bd462d372"
+    },
+    {
+      "path": "preview-1911/1911-relief.png",
+      "url": "https://raw.githubusercontent.com/ffeeka14-prog/huoyeben-stationery-ultra-mod/9790c6fa6cf3fe270e0fcd0b7b6d6a6c2c859cf9/preview/1911/1911-relief.png",
+      "sizeBytes": 22466,
+      "sha256": "f18475f6a28bbd663b3c897a191ce153f8fe17ab9abb5fd6e09b62eb6ae88d11"
+    }
+  ],
+  "contributes": {
+    "models3d": {
+      "folio-01.glb": "preview-1911/folio-01.glb",
+      "atelier.glb": "ultra-stationery/atelier.glb",
+      "retractable.glb": "ultra-stationery/retractable.glb",
+      "alloyNormalMap": "ultra-stationery/guilloche-normal-2k.png",
+      "nibNormalMap": "ultra-stationery/nib-metallurgy-normal-4k.png",
+      "nibRoughnessMap": "ultra-stationery/nib-metallurgy-roughness-4k.png"
+    }
+  }
+}
