@@ -15,3 +15,13 @@
 准备 Blender 5.2 和主项目的 `scripts/assets`，按本机目录设置 `scripts/generate_ultra_pack.py` 中的 Blender 和素材路径，再运行 `python scripts/generate_ultra_pack.py`。
 
 构建脚本采用 MIT 许可，生成的模型和贴图采用 CC0-1.0 许可。
+
+## Local builds
+
+Use Blender and a sibling checkout of `huoyeben-plus` with the `--profile ultra` builder.
+
+```sh
+python scripts/generate_ultra_pack.py --main-root ../huoyeben-plus --blender blender
+```
+
+The generated legacy-compatible files and SHA-256 manifest go to `build/ultra` by default. To generate separate lossless Meshopt trials, install the main repository's Node dependencies and pass `--meshopt-output build/meshopt`. Passing `--gltfpack` selects the optional quantized trial. The trial directory has no installable manifest.
