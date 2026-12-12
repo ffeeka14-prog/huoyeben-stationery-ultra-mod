@@ -1,51 +1,63 @@
 {
   "schemaVersion": 1,
   "id": "pkg-github-ultra-stationery-3d",
-  "title": "至臻精工 · 4K冲压金尖与高精度文具总成 (Ultra Nib v2)",
-  "version": "2.0.1",
+  "title": "至臻精工 · 纵纹树脂与精修文具",
+  "version": "2.1.0",
   "author": "ffeeka14-prog · GitHub Open Mod",
   "category": "model3d",
   "targetApp": "huoyeben-plus >= 0.2.1f",
   "license": "MIT AND CC0-1.0",
-  "totalBytes": 77465226,
-  "totalMegabytes": 73.88,
+  "totalBytes": 71625094,
+  "totalMegabytes": 68.31,
   "nibFeelCompatible": true,
   "assets": [
     {
       "path": "ultra-stationery/folio-01.glb",
       "file": "folio-01.glb",
       "sizeBytes": 56074580,
-      "sha256": "faf2c5e48ff52f1dc7a0884606175d9cb43463d3dce3aef88a798ba1253e70c7"
+      "sha256": "6e10b5ac68f3922343d7e168abaaaa5046e04f8ffceeee3a62dad32939457754"
     },
     {
       "path": "ultra-stationery/atelier.glb",
       "file": "atelier.glb",
       "sizeBytes": 2502544,
-      "sha256": "4b13650252c6f9fbcd92bc2c4d29a9d6fe2b653373eec8ecea73f7ad62eafd31"
+      "sha256": "89c6c906a50b76649a38307b9d52fe7fa356791a8e14fb0d51b8d6e153732a45"
     },
     {
       "path": "ultra-stationery/retractable.glb",
       "file": "retractable.glb",
       "sizeBytes": 3763092,
-      "sha256": "87a80ad1c4eb3680dedcae1fd7adf4a4d9c4f4b39d9a944f9d0ddb8cc0c18b69"
+      "sha256": "1b0dde7f619d80b0158e0f8a2d4a98383a7363daf2105e65e1ec6ec73c1b8c1f"
     },
     {
       "path": "ultra-stationery/guilloche-normal-2k.png",
       "file": "guilloche-normal-2k.png",
-      "sizeBytes": 10019112,
-      "sha256": "2783d10c51510d995ebd7242331b4db4f89a439e35c101c5cc5395c652e08a4a"
+      "sizeBytes": 6292402,
+      "sha256": "74682f778125098d2e7fa8d32dcfa295116110e03ffba300241e2255c87740ab"
     },
     {
       "path": "ultra-stationery/nib-metallurgy-normal-4k.png",
       "file": "nib-metallurgy-normal-4k.png",
-      "sizeBytes": 3542252,
-      "sha256": "2b77de868e2a2380ac4b68f25ffd1c4b21785dd992448f6932b8b77faabff07a"
+      "sizeBytes": 1756029,
+      "sha256": "ebee6fc8defe19c31a7bbad46e3858a30cfe088ead5515be1b66c8113bab28b1"
     },
     {
       "path": "ultra-stationery/nib-metallurgy-roughness-4k.png",
       "file": "nib-metallurgy-roughness-4k.png",
-      "sizeBytes": 1563646,
-      "sha256": "f8f8bb8aa1e7b6b44721acafcc0f69f34d855a45f770c927359ab87006c5f55c"
+      "sizeBytes": 606539,
+      "sha256": "11ce16843b76694b83e18feb85989560839b0ed95f33b2bd1f9ca59af748dade"
+    },
+    {
+      "path": "ultra-stationery/jade-fine.webp",
+      "file": "jade-fine.webp",
+      "sizeBytes": 301944,
+      "sha256": "be2b98bb1a699b7b8e2c26a562053725f2428b9c5ed8910f183edfdb89385bb0"
+    },
+    {
+      "path": "ultra-stationery/ocean-wide.webp",
+      "file": "ocean-wide.webp",
+      "sizeBytes": 327964,
+      "sha256": "9c81644ecc6bcdf42e8b04b264df2f7e3a636f18e20b6a312780515c05f15cc6"
     }
   ],
   "contributes": {
@@ -56,6 +68,35 @@
       "alloyNormalMap": "ultra-stationery/guilloche-normal-2k.png",
       "nibNormalMap": "ultra-stationery/nib-metallurgy-normal-4k.png",
       "nibRoughnessMap": "ultra-stationery/nib-metallurgy-roughness-4k.png"
+    },
+    "stationery": {
+      "version": 1,
+      "materials": [
+        {
+          "id": "jade-fine",
+          "label": "翡翠细纵纹",
+          "kind": "lacquer",
+          "baseColor": "#38996f",
+          "secondaryColor": "#091e1c",
+          "roughness": 0.21,
+          "metalness": 0.03,
+          "normalStrength": 0.055,
+          "textureScale": 1,
+          "texture": "ultra-stationery/jade-fine.webp"
+        },
+        {
+          "id": "ocean-wide",
+          "label": "海蓝宽纵纹",
+          "kind": "lacquer",
+          "baseColor": "#477fb2",
+          "secondaryColor": "#0c1728",
+          "roughness": 0.21,
+          "metalness": 0.03,
+          "normalStrength": 0.055,
+          "textureScale": 1,
+          "texture": "ultra-stationery/ocean-wide.webp"
+        }
+      ]
     }
   }
 }
