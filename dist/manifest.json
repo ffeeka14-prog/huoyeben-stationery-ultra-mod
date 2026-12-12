@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
   "id": "pkg-github-ultra-stationery-3d",
-  "title": "至臻精工 · 纵纹树脂与精修文具",
-  "version": "2.1.0",
+  "title": "至臻精工 · 弧面笔尖与纵纹树脂",
+  "version": "2.2.0",
   "author": "ffeeka14-prog · GitHub Open Mod",
   "category": "model3d",
   "targetApp": "huoyeben-plus >= 0.2.1f",
   "license": "MIT AND CC0-1.0",
-  "totalBytes": 71625094,
-  "totalMegabytes": 68.31,
+  "totalBytes": 72202614,
+  "totalMegabytes": 68.86,
   "nibFeelCompatible": true,
   "assets": [
     {
       "path": "ultra-stationery/folio-01.glb",
       "file": "folio-01.glb",
-      "sizeBytes": 56074580,
-      "sha256": "6e10b5ac68f3922343d7e168abaaaa5046e04f8ffceeee3a62dad32939457754"
+      "sizeBytes": 56652100,
+      "sha256": "339db025bc3abc72bd8c3af88e9762d144b9114f509cdd0bfc1f643c74d24085"
     },
     {
       "path": "ultra-stationery/atelier.glb",
