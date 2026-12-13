@@ -1,63 +1,63 @@
 {
   "schemaVersion": 1,
   "id": "pkg-github-ultra-stationery-3d",
-  "title": "至臻精工 · 弧面笔尖与纵纹树脂",
-  "version": "2.2.0",
+  "title": "至臻精工 · 折肩笔尖与精修文具",
+  "version": "2.3.0",
   "author": "ffeeka14-prog · GitHub Open Mod",
   "category": "model3d",
   "targetApp": "huoyeben-plus >= 0.2.1f",
   "license": "MIT AND CC0-1.0",
-  "totalBytes": 72202614,
-  "totalMegabytes": 68.86,
+  "totalBytes": 56280694,
+  "totalMegabytes": 53.67,
   "nibFeelCompatible": true,
   "assets": [
     {
       "path": "ultra-stationery/folio-01.glb",
       "file": "folio-01.glb",
-      "sizeBytes": 56652100,
-      "sha256": "339db025bc3abc72bd8c3af88e9762d144b9114f509cdd0bfc1f643c74d24085"
+      "sizeBytes": 49934116,
+      "sha256": "638e478a82845282e0cfebdf342d52dc8accd23bc35d75b500f3810e57edc86c"
     },
     {
       "path": "ultra-stationery/atelier.glb",
       "file": "atelier.glb",
-      "sizeBytes": 2502544,
-      "sha256": "89c6c906a50b76649a38307b9d52fe7fa356791a8e14fb0d51b8d6e153732a45"
+      "sizeBytes": 2164636,
+      "sha256": "e3d2db347541d9c897d761461e1bab7a302f017c12f4c379e470d39c16a30130"
     },
     {
       "path": "ultra-stationery/retractable.glb",
       "file": "retractable.glb",
-      "sizeBytes": 3763092,
-      "sha256": "1b0dde7f619d80b0158e0f8a2d4a98383a7363daf2105e65e1ec6ec73c1b8c1f"
+      "sizeBytes": 2029296,
+      "sha256": "748023ba75cddd1f4c80c70685fc6b5fbff185e790621f7fe3706e43ec8c5374"
     },
     {
       "path": "ultra-stationery/guilloche-normal-2k.png",
       "file": "guilloche-normal-2k.png",
-      "sizeBytes": 6292402,
-      "sha256": "74682f778125098d2e7fa8d32dcfa295116110e03ffba300241e2255c87740ab"
+      "sizeBytes": 1597512,
+      "sha256": "9c00717afc4ccd5dd01fbd56a72f747e1538fdce03d9c504f277de184334ccad"
     },
     {
       "path": "ultra-stationery/nib-metallurgy-normal-4k.png",
       "file": "nib-metallurgy-normal-4k.png",
-      "sizeBytes": 1756029,
-      "sha256": "ebee6fc8defe19c31a7bbad46e3858a30cfe088ead5515be1b66c8113bab28b1"
+      "sizeBytes": 209546,
+      "sha256": "cd4a1d15881bcb6dd07a853ceacb81067073062db309ff98af337513fc9c315f"
     },
     {
       "path": "ultra-stationery/nib-metallurgy-roughness-4k.png",
       "file": "nib-metallurgy-roughness-4k.png",
-      "sizeBytes": 606539,
-      "sha256": "11ce16843b76694b83e18feb85989560839b0ed95f33b2bd1f9ca59af748dade"
+      "sizeBytes": 143376,
+      "sha256": "dcab994dcfbf4b4d32fb00731d9990ce4268aa9cd651740e04bf9324e8ff6dbd"
     },
     {
       "path": "ultra-stationery/jade-fine.webp",
       "file": "jade-fine.webp",
-      "sizeBytes": 301944,
-      "sha256": "be2b98bb1a699b7b8e2c26a562053725f2428b9c5ed8910f183edfdb89385bb0"
+      "sizeBytes": 107090,
+      "sha256": "cd4e82c23a8b72d31cda12bef6b65a4be66dff0867226d105486921ddef06cc1"
     },
     {
       "path": "ultra-stationery/ocean-wide.webp",
       "file": "ocean-wide.webp",
-      "sizeBytes": 327964,
-      "sha256": "9c81644ecc6bcdf42e8b04b264df2f7e3a636f18e20b6a312780515c05f15cc6"
+      "sizeBytes": 95122,
+      "sha256": "bdade3c71b98c1a40ac8002ef2e9b8e479092eb820b55d7baece2cf6c970c8cf"
     }
   ],
   "contributes": {
@@ -78,9 +78,9 @@
           "kind": "lacquer",
           "baseColor": "#38996f",
           "secondaryColor": "#091e1c",
-          "roughness": 0.21,
+          "roughness": 0.223,
           "metalness": 0.03,
-          "normalStrength": 0.055,
+          "normalStrength": 0.034,
           "textureScale": 1,
           "texture": "ultra-stationery/jade-fine.webp"
         },
@@ -90,13 +90,38 @@
           "kind": "lacquer",
           "baseColor": "#477fb2",
           "secondaryColor": "#0c1728",
-          "roughness": 0.21,
+          "roughness": 0.202,
           "metalness": 0.03,
-          "normalStrength": 0.055,
+          "normalStrength": 0.038,
           "textureScale": 1,
           "texture": "ultra-stationery/ocean-wide.webp"
+        },
+        {
+          "id": "vermilion-ripple",
+          "label": "朱漆波纹硬橡胶",
+          "kind": "ebonite",
+          "baseColor": "#271e22",
+          "secondaryColor": "#a74834",
+          "roughness": 0.294,
+          "metalness": 0.017,
+          "normalStrength": 0.097,
+          "textureScale": 1
+        },
+        {
+          "id": "smoked-walnut",
+          "label": "烟熏胡桃木",
+          "kind": "wood",
+          "baseColor": "#5c392a",
+          "secondaryColor": "#d19056",
+          "roughness": 0.37,
+          "metalness": 0.014,
+          "normalStrength": 0.145,
+          "textureScale": 1
         }
-      ]
+      ],
+      "studio": {
+        "freeFlight": true
+      }
     }
   }
 }
