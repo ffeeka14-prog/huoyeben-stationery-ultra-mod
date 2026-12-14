@@ -97,23 +97,23 @@ def cover(trim):
     return join(*bands)
 
 
-def drum(x, z, radius, bore, half, teeth=0, winding=False):
+def drum(x, z, radius, bore, half, teeth=0, winding=False, detail=False):
     lip = min(.154, (radius-bore)*.17)
     if teeth:
         outline = [(-half,radius-.16),(-half+.071,radius),(-half+.29,radius),
                    (-half+.38,radius-.03),(-half+.44,radius-.113),
                    (half-.44,radius-.113),(half-.38,radius-.03),(half-.29,radius),
                    (half-.071,radius),(half,radius-.16)]
-        count = teeth*5
+        count = teeth*(8 if detail else 5)
     else:
         outline = [(-half,radius-lip),(-half+.046,radius-.045),(-half+lip,radius),
                    (half-lip,radius),(half-.046,radius-.045),(half,radius-lip)]
-        count = 44 if winding else 24
-    # Recessed boss and two visible winding lines on each face.
+        count = (80 if winding else 40) if detail else (44 if winding else 24)
+    # Recessed boss and visible winding lines on each face.
     inside = [(half-.04, bore+lip), (half-lip, bore)]
     if winding:
         inside = [(half,radius-.28)]
-        for rad in (11., 9.18, 7.24):
+        for rad in ((11.93,11.38,10.76,10.08,9.33,8.52,7.63,6.65) if detail else (11., 9.18, 7.24)):
             inside.extend([(half, rad+.089), (half-.052, rad), (half, rad-.089)])
         inside.extend([(half, bore+.26), (half-.045, bore+.109), (half-.12, bore)])
     elif teeth:

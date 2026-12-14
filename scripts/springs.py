@@ -38,7 +38,7 @@ CLIPS = {
 }
 
 
-def stamped(name):
+def stamped(name, fluted=False):
     if name in CLIPS:
         control = np.array(CLIPS[name])
     else:
@@ -63,8 +63,12 @@ def stamped(name):
     # The classic ridge disappears into the ball foot and the crown ferrule.
     ridge = arch*{'ClassicClip':.054, 'LeafClip':.028, 'Pocket clip':.035}.get(name, .018)
     points = []
-    for u in (0., .097, .21, .5, .76, .9, .963):
-        points.append((u*w, y+h+dome*(1-.66*u**2-.18*u**6)+ridge*np.exp(-(u/.139)**2)))
+    stations = (0., .097, .21, .5, .76, .9, .963)
+    if fluted:
+        stations = (0., .10, .23, .36, .44, .50, .56, .64, .77, .87, .925, .963)
+    for u in stations:
+        groove = -.047*arch*np.exp(-((u-.50)/.083)**2) if fluted else 0
+        points.append((u*w, y+h+dome*(1-.66*u**2-.18*u**6)+ridge*np.exp(-(u/.139)**2)+groove))
     points += [(.988*w, y+h*.83), (w, y+h*.46), (.997*w, y+h*.19),
                (.971*w, y+h*.042), (.916*w, y), (.816*w, y+h*.12),
                (.59*w, y+h*(.12+.38*arch)),
@@ -102,7 +106,7 @@ def tubing(rings, closed=False):
     return join(data, *plates)
 
 
-def bent_wire():
+def bent_wire(sides=16):
     # A continuous U with two sockets. Flatten just the contact patch against
     # the cap. The highly polished rails remain circular on the bridge.
     c = np.array([(157.,5.50,1.70), (157.50,6.70,1.90), (157.12,7.59,1.99),
@@ -119,7 +123,7 @@ def bent_wire():
     for i in range(1, len(normal)):
         v = normal[i-1]
         normal[i] = unit(v-tangent[i]*np.dot(tangent[i], v))
-    a = (2*np.pi*np.arange(16)/16)[:, None]
+    a = (2*np.pi*np.arange(sides)/sides)[:, None]
     radial = normal[:, None]*np.cos(a)+np.cross(tangent, normal)[:, None]*np.sin(a)
     press = 1-smooth(121.26, 124.42, p[:, 0])
     radius = .607+.023*smooth(126, 146, p[:, 0])+.014*press
@@ -127,7 +131,7 @@ def bent_wire():
     return tubing(p[:, None]+radius[:, None, None]*radial)
 
 
-def helix(name):
+def helix(name, fine=False):
     spring = name == 'Feed spring'
     if spring:
         turns, steps, sides = 6.50, 162, 8
@@ -135,6 +139,10 @@ def helix(name):
         turns, steps, sides = 3.15, 158, 8
     else:
         turns, steps, sides = 3.85, 166, 8
+    if fine:
+        steps += 60
+        if spring:
+            sides = 12
     t = np.linspace(0, 1, steps+1)
     a = t*2*np.pi*turns
     if spring:

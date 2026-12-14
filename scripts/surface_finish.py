@@ -14,7 +14,7 @@ def normal_map(path, dx, dy):
     Image.fromarray(np.rint(data).astype('uint8')).save(path, compress_level=8)
 
 
-def engine_turn(dst):
+def engine_turn(dst, detail=False):
     # The renderer repeats this tile 16 x 8. Two crossing families of
     # eccentric cuts resolve at pen scale; satin draw marks survive close-up.
     n = 2048
@@ -26,12 +26,16 @@ def engine_turn(dst):
     h = .46*(a+b)+.23*a*b-.248*(a**10+b**10)+.078*(a**24+b**24)
     h += .013*np.sin(TAU*62*v+.63*np.sin(TAU*3*u))
     h += .004*np.sin(TAU*114*v-.56*np.cos(TAU*2*u))
+    if detail:
+        # A second diamond tool scores fine paired edges in alternating cells.
+        h += .026*(np.sin(5*f)*np.sin(g)+np.sin(5*g)*np.sin(f))
+        h += .011*np.sin(TAU*(78*v+3*u)+.2*np.sin(f-g))
     du = (np.roll(h, -1, 1)-np.roll(h, 1, 1))*5.71
     dv = (np.roll(h, -1, 0)-np.roll(h, 1, 0))*8.05
     normal_map(dst/'guilloche-normal-2k.png', du, dv)
 
 
-def metallurgy(dst):
+def metallurgy(dst, detail=False):
     # Nib chart in mm: 18 along the tines, 8 across. The client adds the
     # user's die, slit polish and plating after this signal is sampled.
     h, w = 2048, 4096
@@ -63,12 +67,18 @@ def metallurgy(dst):
             dist = side*z-lane-slope*dx+.008*dx**2
             sweep = np.exp(-.5*(dx/1.49)**2)
             height += (.045*np.exp(-(dist/.024)**2)-.023*np.exp(-((dist-.034)/.039)**2))*sweep
+    if detail:
+        # Interrupted polishing tracks with a smooth exit on the rolled wings.
+        marks = bands(.65)*np.sin(.71*x+.4*bands(2.4)) + .61*bands(.36)*np.sin(1.28*x)
+        height += .019*marks*wear*(.87-.48*lip)
     dx = np.gradient(height, axis=1)*6.25
     dz = np.gradient(height, axis=0)*1.36
     normal_map(dst/'nib-metallurgy-normal-4k.png', dx, dz)
     # 128 is zero variation for both the worker and fallback decoder.
     rough = 109+wear*(20+17*crown-28*lip+11*fibre+10*bands(3.21)+3.6*wave)
     rough += 4.1*np.cos(28*z-.25*np.sin(.63*x))*wear
+    if detail:
+        rough += (5.7*marks-3.1*lip)*wear
     im = np.rint(np.clip(rough, 52, 201)).astype('uint8')
     Image.fromarray(im).save(dst/'nib-metallurgy-roughness-4k.png', compress_level=8)
 

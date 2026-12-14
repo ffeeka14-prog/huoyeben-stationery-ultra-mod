@@ -1,51 +1,51 @@
 {
   "schemaVersion": 1,
   "id": "pkg-github-ultra-stationery-3d",
-  "title": "至臻精工 · 折肩笔尖与精修文具",
-  "version": "2.3.0",
+  "title": "至臻精工 · 压纹笔夹与缎面金属",
+  "version": "2.4.0",
   "author": "ffeeka14-prog · GitHub Open Mod",
   "category": "model3d",
   "targetApp": "huoyeben-plus >= 0.2.1f",
   "license": "MIT AND CC0-1.0",
-  "totalBytes": 56280694,
-  "totalMegabytes": 53.67,
+  "totalBytes": 33377309,
+  "totalMegabytes": 31.83,
   "nibFeelCompatible": true,
   "assets": [
     {
       "path": "ultra-stationery/folio-01.glb",
       "file": "folio-01.glb",
-      "sizeBytes": 49934116,
-      "sha256": "638e478a82845282e0cfebdf342d52dc8accd23bc35d75b500f3810e57edc86c"
+      "sizeBytes": 26951248,
+      "sha256": "fe80aba17c2a5b941466acc4ea23b4e23d9a9516b80ec7b437377a95b6a34802"
     },
     {
       "path": "ultra-stationery/atelier.glb",
       "file": "atelier.glb",
-      "sizeBytes": 2164636,
-      "sha256": "e3d2db347541d9c897d761461e1bab7a302f017c12f4c379e470d39c16a30130"
+      "sizeBytes": 1656628,
+      "sha256": "1f235595e1eb82949bf80bfa4d13aeceb4a8c951c58fb5fe22a7de4430e09e38"
     },
     {
       "path": "ultra-stationery/retractable.glb",
       "file": "retractable.glb",
-      "sizeBytes": 2029296,
-      "sha256": "748023ba75cddd1f4c80c70685fc6b5fbff185e790621f7fe3706e43ec8c5374"
+      "sizeBytes": 1365152,
+      "sha256": "92217593edfdb51867f4580c948608d95446260bc49065a53bceae5db5ed7421"
     },
     {
       "path": "ultra-stationery/guilloche-normal-2k.png",
       "file": "guilloche-normal-2k.png",
-      "sizeBytes": 1597512,
-      "sha256": "9c00717afc4ccd5dd01fbd56a72f747e1538fdce03d9c504f277de184334ccad"
+      "sizeBytes": 1992764,
+      "sha256": "58447c2064a71fca3ee922fda4ae4235d3971bf415a44bf779fddd06b91a6adf"
     },
     {
       "path": "ultra-stationery/nib-metallurgy-normal-4k.png",
       "file": "nib-metallurgy-normal-4k.png",
-      "sizeBytes": 209546,
-      "sha256": "cd4a1d15881bcb6dd07a853ceacb81067073062db309ff98af337513fc9c315f"
+      "sizeBytes": 288876,
+      "sha256": "1162cbf86af19a5def3a6aaed15b12325013fd1197ccf36048dc51f5fa36cc5e"
     },
     {
       "path": "ultra-stationery/nib-metallurgy-roughness-4k.png",
       "file": "nib-metallurgy-roughness-4k.png",
-      "sizeBytes": 143376,
-      "sha256": "dcab994dcfbf4b4d32fb00731d9990ce4268aa9cd651740e04bf9324e8ff6dbd"
+      "sizeBytes": 229679,
+      "sha256": "49e097ebd0cfaac33824f730389e4a5dd4095ef8e368ab9076fc01fcaf7e8640"
     },
     {
       "path": "ultra-stationery/jade-fine.webp",
@@ -58,6 +58,66 @@
       "file": "ocean-wide.webp",
       "sizeBytes": 95122,
       "sha256": "bdade3c71b98c1a40ac8002ef2e9b8e479092eb820b55d7baece2cf6c970c8cf"
+    },
+    {
+      "path": "ultra-stationery/vermilion-ripple.webp",
+      "file": "vermilion-ripple.webp",
+      "sha256": "754b830e0c28fe5c021f7247be25310003aab693ff6669efd79be07fdde489d4",
+      "sizeBytes": 95596
+    },
+    {
+      "path": "ultra-stationery/smoked-walnut.webp",
+      "file": "smoked-walnut.webp",
+      "sha256": "15b2ed9de07882adb1915857b626e152885480c005fc34588b9de223f2796730",
+      "sizeBytes": 37890
+    },
+    {
+      "path": "ultra-stationery/drawn-palladium.webp",
+      "file": "drawn-palladium.webp",
+      "sha256": "4682666e44086109e5cc94009427fa0ab3f4e3c7779048427ff003ad5d4d99d2",
+      "sizeBytes": 48840
+    },
+    {
+      "path": "ultra-stationery/champagne-silk.webp",
+      "file": "champagne-silk.webp",
+      "sha256": "159cd5a1c0f38398973eb321d07bd41348b4751216936fa06609365dcd25b6bc",
+      "sizeBytes": 43104
+    },
+    {
+      "path": "ultra-stationery/graphite-blast.webp",
+      "file": "graphite-blast.webp",
+      "sha256": "3cea7137df03f97da6018c13e466881e9a9b928a38892d080c3b43612002b3b4",
+      "sizeBytes": 81006
+    },
+    {
+      "path": "ultra-stationery/frosted-titanium.webp",
+      "file": "frosted-titanium.webp",
+      "sha256": "95ec9e575630e371aed1d77e69aaf355187ced958fdc7aa84c224e56a0befe4e",
+      "sizeBytes": 80962
+    },
+    {
+      "path": "ultra-stationery/bronze-rose.webp",
+      "file": "bronze-rose.webp",
+      "sha256": "007f4fc784b421c92cebeeec433791439e96024fd5b135c6eeac9e3bb2ad8d47",
+      "sizeBytes": 57038
+    },
+    {
+      "path": "ultra-stationery/night-rose.webp",
+      "file": "night-rose.webp",
+      "sha256": "5dc2e1e9c590ed0473d0d310ff48c97ab6ddda4ae321accc96be9dca9b38e987",
+      "sizeBytes": 57010
+    },
+    {
+      "path": "ultra-stationery/oxblood.webp",
+      "file": "oxblood.webp",
+      "sha256": "f455a64500faf63302444520bc1b00bfaa2f4162506a451324fe4054d8a6102b",
+      "sizeBytes": 101656
+    },
+    {
+      "path": "ultra-stationery/moonstone.webp",
+      "file": "moonstone.webp",
+      "sha256": "b176c22fd805012771da5aa9c6bc017d8a245dd3c6fcff118b640f6c0f10a262",
+      "sizeBytes": 87648
     }
   ],
   "contributes": {
@@ -105,7 +165,8 @@
           "roughness": 0.294,
           "metalness": 0.017,
           "normalStrength": 0.097,
-          "textureScale": 1
+          "textureScale": 1,
+          "texture": "ultra-stationery/vermilion-ripple.webp"
         },
         {
           "id": "smoked-walnut",
@@ -116,7 +177,104 @@
           "roughness": 0.37,
           "metalness": 0.014,
           "normalStrength": 0.145,
-          "textureScale": 1
+          "textureScale": 1,
+          "texture": "ultra-stationery/smoked-walnut.webp"
+        },
+        {
+          "id": "drawn-palladium",
+          "label": "铂银细拉丝",
+          "kind": "satin",
+          "baseColor": "#b8bec3",
+          "secondaryColor": "#767c82",
+          "roughness": 0.283,
+          "metalness": 0.926,
+          "normalStrength": 0.115,
+          "textureScale": 1,
+          "texture": "ultra-stationery/drawn-palladium.webp"
+        },
+        {
+          "id": "champagne-silk",
+          "label": "香槟金缎面",
+          "kind": "satin",
+          "baseColor": "#d8b274",
+          "secondaryColor": "#936a3e",
+          "roughness": 0.31,
+          "metalness": 0.91,
+          "normalStrength": 0.085,
+          "textureScale": 1,
+          "texture": "ultra-stationery/champagne-silk.webp"
+        },
+        {
+          "id": "graphite-blast",
+          "label": "石墨喷砂钛",
+          "kind": "satin",
+          "baseColor": "#40454a",
+          "secondaryColor": "#797c7e",
+          "roughness": 0.466,
+          "metalness": 0.79,
+          "normalStrength": 0.238,
+          "textureScale": 1,
+          "texture": "ultra-stationery/graphite-blast.webp"
+        },
+        {
+          "id": "frosted-titanium",
+          "label": "雾银微喷砂",
+          "kind": "satin",
+          "baseColor": "#a1a5a9",
+          "secondaryColor": "#dddeda",
+          "roughness": 0.407,
+          "metalness": 0.78,
+          "normalStrength": 0.197,
+          "textureScale": 1,
+          "texture": "ultra-stationery/frosted-titanium.webp"
+        },
+        {
+          "id": "bronze-rose",
+          "label": "古铜玑镂",
+          "kind": "alloy",
+          "baseColor": "#aa694c",
+          "secondaryColor": "#4f2d25",
+          "roughness": 0.298,
+          "metalness": 0.925,
+          "normalStrength": 0.23,
+          "textureScale": 1,
+          "texture": "ultra-stationery/bronze-rose.webp"
+        },
+        {
+          "id": "night-rose",
+          "label": "午夜蓝玑镂",
+          "kind": "alloy",
+          "baseColor": "#223852",
+          "secondaryColor": "#6798ae",
+          "roughness": 0.255,
+          "metalness": 0.82,
+          "normalStrength": 0.22,
+          "textureScale": 1,
+          "texture": "ultra-stationery/night-rose.webp"
+        },
+        {
+          "id": "oxblood",
+          "label": "勃艮第酒红纵纹",
+          "kind": "lacquer",
+          "baseColor": "#692638",
+          "secondaryColor": "#e19876",
+          "roughness": 0.205,
+          "metalness": 0.035,
+          "normalStrength": 0.038,
+          "textureScale": 1,
+          "texture": "ultra-stationery/oxblood.webp"
+        },
+        {
+          "id": "moonstone",
+          "label": "月白贝母纵纹",
+          "kind": "lacquer",
+          "baseColor": "#d4cbb9",
+          "secondaryColor": "#edeee9",
+          "roughness": 0.178,
+          "metalness": 0.055,
+          "normalStrength": 0.029,
+          "textureScale": 1,
+          "texture": "ultra-stationery/moonstone.webp"
         }
       ],
       "studio": {
