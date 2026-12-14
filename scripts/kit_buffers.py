@@ -11,10 +11,16 @@ def replace(model, patches):
     used = {}
     for node, mesh, k in objects(model):
         streams = patches.get(node['name'], {})
-        for key in ['indices', *k['attributes']]:
-            group = k if key == 'indices' else k['attributes']
+        entries = [('indices',k,streams)]
+        entries.extend((key,k['attributes'],streams) for key in k['attributes'])
+        # A re-indexed mesh must remap every shape key in the same pass.
+        if 'targets' in streams:
+            for group, values in zip(k.get('targets', []), streams['targets'], strict=True):
+                assert values.keys() == group.keys()
+                entries.extend((key,group,values) for key in group)
+        for key, group, values in entries:
             i = group[key]
-            if key not in streams:
+            if key not in values:
                 buf = model.array(i)
             elif key == 'indices':
                 raw = streams[key].reshape(-1, 1)
@@ -22,7 +28,7 @@ def replace(model, patches):
                 assert len(raw) % 3 == 0
                 buf = raw.astype('<u2')
             else:
-                buf = np.asarray(streams[key], dtype='<f4')
+                buf = np.asarray(values[key], dtype='<f4')
                 assert len(buf) == len(streams['POSITION'])
             assert np.isfinite(buf).all()
             payload = buf.tobytes()

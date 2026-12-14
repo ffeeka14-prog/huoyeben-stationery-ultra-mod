@@ -52,7 +52,7 @@ def compare_seats(old, new):
     print('PASS 60 seats, 9,720 half-sections, 243,000 transverse samples')
 
 
-def check_model(old, new):
+def check_model(old, new, *, verify_chart=None):
     a, b = old.doc, new.doc
     for key in a.keys()-{'meshes', 'buffers', 'bufferViews', 'accessors'}:
         assert a[key] == b[key], key
@@ -88,8 +88,13 @@ def check_model(old, new):
         assert (abs(t[:, 3]) == 1).all()
         assert all(len(new.array(i)) == len(p1) for i in ib.values())
         if e.get('nibFace'):
-            assert np.array_equal(old.array(ref['indices']), new.array(k['indices'])), name
-            assert np.array_equal(old.array(ia['TEXCOORD_0']), new.array(ib['TEXCOORD_0'])), name
+            if verify_chart is not None:
+                # The underside may be welded across unprinted islands.
+                # Compare oriented triangle corners, including each pose.
+                verify_chart(old, ref, new, k, name)
+            else:
+                assert np.array_equal(old.array(ref['indices']), new.array(k['indices'])), name
+                assert np.array_equal(old.array(ia['TEXCOORD_0']), new.array(ib['TEXCOORD_0'])), name
         if e.get('contact') and e.get('nibFamily'):
             def contacts(points):
                 return np.unique(points[points[:, 0] == 0], axis=0)
@@ -115,6 +120,9 @@ def check_model(old, new):
                 raise AssertionError(name) from exc
             if e.get('nibFace'):
                 prev = xyz(old, ia, source, 'POSITION')*1000
+                if verify_chart is not None:
+                    prev=prev[old.array(ref['indices']).ravel()]
+                    p=p[idx.ravel()]
                 root = prev[:, 0] >= 17.24
                 assert root.any() and np.array_equal(p[root], prev[root]), name
                 assert p[:, 0].min() > .17

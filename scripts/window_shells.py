@@ -18,7 +18,7 @@ CLICK = (
      (125.4, 3.39), (125.85, 3.42), (125.97, 3.515), (126, 3.56)])
 
 
-def shell(facet):
+def shell(facet, *, polished=False):
     profiles = FACET if facet else CLICK
     sides = 80 if facet else 64
     half = 8 if facet else 7
@@ -74,7 +74,12 @@ def shell(facet):
         for inside in (0, 1):
             xp, rp = np.array(profiles[inside]).T
             path = [outer[inside][2][i, (j+c) % sides]]
-            for pad, bite in ((.108, 0), (.057, .010), (.016, .047), (0, .098)):
+            # Keep the outside print cutout unchanged. The polishing
+            # wheel rounds the inner step into the through wall only.
+            edge=[(.108,0),(.057,.010),(.016,.047),(0,.098)]
+            if polished:
+                edge=[*edge[:2],(.031,.023),(.012,.045),(.003,.074),(0,.111),(.001,.151)]
+            for pad, bite in edge:
                 x = cx+(radius+pad)*dx/length
                 lateral = shift+(radius+pad)*s/length
                 theta = c*step+np.arcsin(lateral/np.interp(x, xp, rp))

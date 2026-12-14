@@ -7,7 +7,7 @@ from turning import score, turn
 from machining import PRINT
 
 
-def ergonomic():
+def ergonomic(*, chased=False):
     profile = np.array([(16.35, 2.88), (15.86, 3.06), (15.72, 3.24), (15.70, 3.44),
                         (15.79, 3.68), (15.98, 3.86), (16.36, 3.92), (17.18, 3.891),
                         (18, 3.85), (19.16, 3.756), (20.09, 3.70), (22, 3.655),
@@ -19,10 +19,14 @@ def ergonomic():
         projection = .84*np.abs(np.cos(a))+.543*np.sin(a)
         excess = r*(projection-1+.249*envelope)
         return r-.5*(excess+np.sqrt(excess**2+.15**2))*np.minimum(1, envelope*9)
-    return turn(score(profile, 45.69, .16, .082), 68, warp=facet)
+    if chased:
+        profile=score(profile,42.76,.092,.042)
+        profile=score(profile,43.19,.139,.065)
+        profile=score(profile,17.56,.085,.026)
+    return turn(score(profile,45.69,.16,.082),72 if chased else 68,warp=facet)
 
 
-def hood():
+def hood(*, chased=False):
     # The sloping mouth is also the seat of the client's feed socket.
     profile = np.array([(0,2.54), (.062,2.646), (.18,2.74), (.55,2.86), (1.4,2.98),
                         (4,3.27), (7.2,3.552), (9.,3.68), (13.5,3.853), (16,3.96),
@@ -31,6 +35,9 @@ def hood():
                         (.35,2.35), (.09,2.38), (0,2.42)])
     shell = Shell()
     profile = score(profile, 38.70, .149, .069)
+    if chased:
+        profile=score(profile,38.17,.11,.045)
+        profile=score(profile,1.02,.109,.028)
     a = np.arange(64)*2*np.pi/64
     rings = []
     for pos, r in profile:
@@ -163,7 +170,7 @@ def fluted():
     return turn(score(profile, 42.64, .226, .073), 64, warp=grooves)
 
 
-def hair(name, contact):
+def hair(name, contact, *, combed=False, foot=None):
     end = name.split()[-1]
     profiles = {
        'point': [.05,.14,.36,.78,1.38,1.97,2.55,2.99,3.24,3.30,3.12,2.72,2.29,1.97,1.935,2.02,2.10,2.12],
@@ -178,11 +185,23 @@ def hair(name, contact):
     if end == 'fan':
         samples[1:4] = [.45,1.5,3.2]
     x, r = (np.array(s)[:, None] for s in (samples, profiles[end]))
-    a = np.arange(68)*2*np.pi/68
+    if combed:
+        # Interpolate only the exposed part. Keep the last circular rings
+        # of the tenon at the exact stations used for the ferrule test.
+        from scipy.interpolate import PchipInterpolator
+        radius=PchipInterpolator(x[:,0],r[:,0])
+        x=np.sort(np.r_[x[:,0],(x[:12,0]+x[1:13,0])*.5])[:,None]
+        r=radius(x)
+    count=136 if combed else 68
+    a = np.arange(count)*2*np.pi/count
     # Irregular clumps taper into the wetted point and close to a round tenon.
     env = smooth(.18, 6., x)*(1-smooth(20., 25.56, x))
     offset = .038*np.sin(.16*x)+.016*np.sin(3*a+.26*x)
     grain = .017*np.sin(13*(a+offset))+.010*np.cos(21*a-.21*x)+.005*np.sin(29*a+.14*x)
+    if combed:
+        gather=a+offset+.011*np.cos(4*a-.27*x)
+        valley=(.5+.5*np.cos(17*gather))**5
+        grain=grain*.69-.012*valley+.0035*np.sin(38*gather)
     width = r*(1+env*grain)
     fan = (.127272727+.00873*smooth(0., 1.6, x))*(1-smooth(19.2, 25.6, x)) if end == 'fan' else 0
     y = width*(1-fan)*np.sin(a)+.045*env*np.sin(.17*x)
@@ -192,4 +211,10 @@ def hair(name, contact):
     y[0] *= contact[0]/np.abs(y[0]).max()
     z[0] *= contact[1]/np.abs(z[0]).max()
     rings = np.stack(np.broadcast_arrays(x, y, z), axis=2)
+    if combed:
+        # Preserve each point of the old bearing and insert one point
+        # on each straight edge. A denser curve would alter the footprint.
+        assert foot is not None and foot.shape==(68,3)
+        rings[0,::2]=foot
+        rings[0,1::2]=(foot+np.roll(foot,-1,axis=0))*.5
     return formed_shell(rings, (0, 30.24))

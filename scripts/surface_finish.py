@@ -35,7 +35,7 @@ def engine_turn(dst, detail=False):
     normal_map(dst/'guilloche-normal-2k.png', du, dv)
 
 
-def metallurgy(dst, detail=False):
+def metallurgy(dst, detail=False, *, lapped=False):
     # Nib chart in mm: 18 along the tines, 8 across. The client adds the
     # user's die, slit polish and plating after this signal is sampled.
     h, w = 2048, 4096
@@ -71,6 +71,25 @@ def metallurgy(dst, detail=False):
         # Interrupted polishing tracks with a smooth exit on the rolled wings.
         marks = bands(.65)*np.sin(.71*x+.4*bands(2.4)) + .61*bands(.36)*np.sin(1.28*x)
         height += .019*marks*wear*(.87-.48*lip)
+    if lapped:
+        # A shallow change in polishing direction on the shoulders. The
+        # footprint follows the return at the heel but contains no hole,
+        # branding or lettering. Those differ between dies and belong on
+        # the active workbench layers.
+        distance=np.abs(z)-2.365+.34*smooth(8.26,15.85,x)
+        flank=smooth(4.99,7.82,x)*(1-smooth(15.8,16.79,x))
+        burnish=np.exp(-(distance/.146)**2)*flank
+        satin=np.exp(-((distance+.235)/.12)**2)*flank
+        sweep=np.sin(76*z+.42*np.sin(.7*x+z)+.063*x*x)
+        height=height*(1-.62*burnish)
+        height+=.025*sweep*wear*(1.1*satin+.5*crown)
+        height+=.016*wear*np.cos(46*x+.66*wave+9*z)*(satin-.32*burnish)
+        # A few fine, intermittent laps in the direction of draw. Avoid
+        # full-frame white noise. It shimmers under mip filtering.
+        crossed=np.cos(.84*x+.93*bands(1.74)+.6*wave)
+        cuts=np.maximum(crossed,0)**3*bands(.85)
+        height+=.033*cuts*wear*polish
+        height*=smooth(.047,.058,v)
     dx = np.gradient(height, axis=1)*6.25
     dz = np.gradient(height, axis=0)*1.36
     normal_map(dst/'nib-metallurgy-normal-4k.png', dx, dz)
@@ -79,6 +98,11 @@ def metallurgy(dst, detail=False):
     rough += 4.1*np.cos(28*z-.25*np.sin(.63*x))*wear
     if detail:
         rough += (5.7*marks-3.1*lip)*wear
+    if lapped:
+        rough+=(21*satin-18*burnish+7.6*cuts+2.8*sweep*crown)*wear
+        rough+=128-np.mean(rough)
+        # No directional detail in the UV gutter under the nib.
+        rough=109+(rough-109)*smooth(.048,.056,v)
     im = np.rint(np.clip(rough, 52, 201)).astype('uint8')
     Image.fromarray(im).save(dst/'nib-metallurgy-roughness-4k.png', compress_level=8)
 

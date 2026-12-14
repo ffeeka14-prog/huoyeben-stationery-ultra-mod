@@ -124,7 +124,7 @@ def seat(blades, x, family, vented):
     return z, top, w, floor
 
 
-def collector(family, vented, x, fins, z, top, w, floor):
+def collector(family, vented, x, fins, z, top, w, floor, *, machined=False):
     nose, first, _, _, depth, _ = FEEDS[family]
     rib = fins*(.61+.39*smooth(first, first+1.8, x))
     edge = top[:, -1]
@@ -139,6 +139,12 @@ def collector(family, vented, x, fins, z, top, w, floor):
     if family == 'falcon' or not vented:
         angles.extend([1.14, 1.21])
     angles += [1.275, 1.38, 1.445, 1.51, np.pi/2]
+    if machined:
+        # The visible lower profile can be cut independently of the
+        # channel lands and of the small protected neck at the front.
+        angles=sorted(set(angles+[.25,.738,1.165,1.34,1.408,1.478,1.54]))
+        finish=smooth(nose+.22,nose+1.68,x)*(1-smooth(15.05,15.70,x))
+        stack=smooth(first-.26,first+.82,x)*(1-smooth(14.96,15.60,x))
     for angle in angles:
         s, c = np.sin(angle), np.cos(angle)
         breadth = w*c*(.993-.063*(1-np.exp(-6*s)))
@@ -162,6 +168,33 @@ def collector(family, vented, x, fins, z, top, w, floor):
         else:
             slot = smooth(.44, .68, angle)*(1-smooth(1.05, 1.21, angle))
             level += (.19*slot*rib+.131*channel-.052*np.exp(-((angle-1.21)/.068)**2))*taper
+        if machined:
+            # Leave a glossy lip where each rib meets the barrel of the
+            # collector. Use the same stations as the original tooth.
+            land=np.exp(-((angle-.738)/.119)**2)
+            groove=np.exp(-((angle-.373)/.081)**2)
+            level+=finish*(.034*groove-.028*land)
+            if vented:
+                # Turn down the middle of the cutters to leave a smooth
+                # spine or a pair of runners depending on the channel.
+                wide=family in ('classic','century','emperor','industrial')
+                if wide:
+                    cut=smooth(1.28,1.414,angle)
+                    level+=stack*cut*(.211*depth*rib*s**.66-.29)
+                    level+=finish*(.055*np.exp(-((angle-1.34)/.037)**2)
+                              -.048*np.exp(-((angle-1.445)/.034)**2))
+                    if family=='industrial':
+                        level-=stack*.092*channel
+                elif family=='music':
+                    level+=finish*(.053*channel-.062*np.exp(-((angle-1.38)/.038)**2))
+                elif family=='falcon':
+                    level+=finish*(.087*channel-.042*np.exp(-((angle-1.34)/.067)**2))
+                else:
+                    level+=finish*(.046*channel-.048*np.exp(-((angle-1.34)/.042)**2))
+            else:
+                # Thin ink return slots and an unbroken centre keel.
+                level+=finish*(.064*np.exp(-((angle-1.38)/.051)**2)
+                              -.053*np.exp(-((angle-1.51)/.032)**2))
         points.append((breadth, level))
     coords = np.array(points).transpose(2, 0, 1)
     coords[:, -1, 0] = 0
@@ -191,7 +224,7 @@ def film(family, x, z, top, w):
     return {k:np.vstack([part[k] for part in pieces]) for k in pieces[0]}
 
 
-def fit_feeds(model):
+def fit_feeds(model, *, machined=False):
     blades = {name:[] for name in FEEDS}
     for (family, kind, _, _), s in surfaces(model):
         if kind == 'nibFace':
@@ -202,7 +235,7 @@ def fit_feeds(model):
             x, fins = rows_for(family, vented)
             z, top, w, floor = seat(members, x, family, vented)
             key = family, 'vented' if vented else 'rail', False
-            meshes[key] = collector(family, vented, x, fins, z, top, w, floor)
+            meshes[key] = collector(family, vented, x, fins, z, top, w, floor, machined=machined)
             if vented:
                 meshes[family, 'vented', True] = film(family, x, z, top, w)
     result = {}
