@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | 换四款新笔身，使用原配雕花笔夹、刻款和 18 种材质 | 0.2.2c Build 67 或 0.2.2D Build 69 | 更新 Ultra，打开「改外观 → 整体 → 工坊笔身」 |
 | 一次换整笔，或自由换鸟形笔夹、笔帽、天冠和握位 | 0.2.2D Build 69 | 另装[飞羽组件包](https://raw.githubusercontent.com/ffeeka14-prog/huoyeben-stationery-ultra-mod/main/accessories/Ultra-Aviary-1.0.0.hymod)，见下方步骤 |
-| 在笔帽环上刻自己的名字 | 0.2.2D Build 69 | [保存离线刻字工具](https://github.com/ffeeka14-prog/huoyeben-stationery-ultra-mod/raw/refs/heads/main/accessories/Folio-Engraving.html)，导出个人笔帽 |
+| 在笔帽环上刻自己的名字 | 0.2.2D Build 69 | [下载刻字工具与样件 ZIP](https://raw.githubusercontent.com/ffeeka14-prog/huoyeben-stationery-ultra-mod/main/accessories/Folio-Engraving-2.6.zip)，导出个人笔帽 |
 
 ## 三款原配母型
 
@@ -47,7 +47,10 @@
 
 ## 把自己的字刻进笔环
 
-[下载 Folio-Engraving.html](https://github.com/ffeeka14-prog/huoyeben-stationery-ultra-mod/raw/refs/heads/main/accessories/Folio-Engraving.html) 到电脑，用支持 WebGL 2 的 Chrome 或 Edge 打开。页面在本地生成模型，无需上传姓名或安装 Blender。字体来自本机，导出时固定字形。
+[下载笔环刻字工具包（1.45 MiB）](https://raw.githubusercontent.com/ffeeka14-prog/huoyeben-stationery-ultra-mod/main/accessories/Folio-Engraving-2.6.zip) 并解压。
+
+- **平板直接试装**　选用包里的 `Folio-Classic.hymod`，按上面的手动导入步骤安装，打开「圆顶笔帽 · 见字如晤」的全局开关，选择「圆顶钢笔 → 笔帽 → 工坊笔帽 → 刻字 · 见字如晤」。
+- **电脑编辑文字**　用支持 WebGL 2 的 Chrome 或 Edge 打开解压出的 `Folio-Engraving.html`。页面在本地生成模型，无需上传姓名或安装 Blender。字体来自本机，导出时固定字形。
 
 1. 选七种帽型之一，输入最多 6 个汉字或 12 个半角字符。可混排。选择字形，调整字高和 0.020–0.054 mm 的刻深。先放大、拖动旋转，检查笔画和反光。
 2. 点「导出笔帽模组」，将生成的 `.hymod` 传到平板。若要刻四款飞羽笔帽，先安装并启用飞羽。
@@ -56,6 +59,8 @@
 预览与导出共用同一份立体切削网格。工具里的金属颜色只供试光，装上后沿用笔位配色。导出的文件包含刻字内容，分享前请留意。要更换文字，重新导出后选择另一只笔帽即可。
 
 [工具界面](docs/Studio.png) · [刻字导回工作台的效果](docs/Inscribed.jpg)
+
+[离线工具源文件](accessories/Folio-Engraving.html)
 
 ## 找不到更新时
 

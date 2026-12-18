@@ -17,6 +17,7 @@
 | `dist/manifest.json` | `d08ec21e63d51758760c5fe36a074d568f7f32cd97378cc340ac4bb4eae2e9d7` |
 | `accessories/Ultra-Aviary-1.0.0.hymod` | `ead8a8699c601cb8263ab5eb971158216ce1a1324c228851c080c375d9a7d060` |
 | `accessories/Folio-Engraving.html` | `bebd816676f957d4094950c1ee22a10e2197f95b7ec0c942a1b9b68673fa5ac7` |
+| `accessories/Folio-Engraving-2.6.zip` | `cdfb1ff990439dc2277a2cb33249bea33c4baae623fe3014dda0363cd4379b0f` |
 
 ## 建模和二次制作
 
@@ -73,10 +74,14 @@ aviary="$v/aviary/Ultra-Aviary-1.0.0.hymod"
 node scripts/check_aviary_app.mjs "$HOST" "$v/dist" "$aviary" "$work/ui"
 node scripts/check_inscription.mjs "$HOST" "$v/dist" "$v/Folio-Engraving.html" "$aviary" "$work/samples"
 python3 -B scripts/check_custom_caps.py "$work/samples"
+python3 -B scripts/download_studio.py "$v/Folio-Engraving.html" "$work/samples/personal.hymod" scripts/inscription/README.txt "$work/Folio-Engraving-2.6.zip"
 ```
+
+刻字样件使用浏览器本机字体生成。重制下载包时，请先检查「见字如晤」四字笔画是否完整。换字体或浏览器可能改变字形与样件哈希。
 
 ## 验收记录
 
+- 主包提交 `107f046` 发布后，用正式地址在 Build 69 的应用构建中全新安装，并从 2.5.0 的完整缓存自动更新。HTTP 返回的清单和 24 个资源都与发布文件一致。旧版本保留，断网重开后四个新笔身可选。
 - 174 个原有节点中 76 个更新，新增四组笔杆与金属件共 8 个节点。Meshopt 解码后对比 816 个缓冲区视图，几何合计 42,423,324 字节，约 40.46 MiB。贴图、解析缓存和显存另计。
 - 笔尖 21 件，含肩形变化共 30 种姿态。两套笔舌有 60 组装配，243,000 个采样点的间距在 0.00300–0.01216 mm。另核对 189 处触点、7 条墨膜、3 个覆片及 531 组笔毫配合。
 - 机械配合检查覆盖 49 组帽夹、49 组笔杆与握位、49 组尾插和 43 处天冠接合。四款完整装配在测试笔位中约 11.4–16.0 万三角面。实际绘制量还受选配件和机位影响。
