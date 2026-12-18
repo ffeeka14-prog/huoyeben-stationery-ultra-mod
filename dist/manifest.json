@@ -1,159 +1,159 @@
 {
   "schemaVersion": 1,
   "id": "pkg-github-ultra-stationery-3d",
-  "title": "至臻精工 · 镶嵌天冠与层压纵纹",
-  "version": "2.5.0",
+  "title": "飞羽精工 · 四款笔身与雕花笔夹",
+  "version": "2.6.0",
   "author": "ffeeka14-prog · GitHub Open Mod",
   "category": "model3d",
   "targetApp": "huoyeben-plus >= 0.2.1f",
   "license": "MIT AND CC0-1.0",
-  "totalBytes": 24401270,
-  "totalMegabytes": 23.27,
+  "totalBytes": 29536731,
+  "totalMegabytes": 28.17,
   "nibFeelCompatible": true,
   "assets": [
     {
       "path": "ultra-stationery/folio-01.glb",
       "file": "folio-01.glb",
-      "sizeBytes": 17266824,
-      "sha256": "8dddb3d8c0b6eee52c20b43f57fc940649c0a7e417637da04704ebf861cbf9d1"
+      "sizeBytes": 19498212,
+      "sha256": "b96c1b95f0e108ab8624990da259e461b2fbf68b9cc193f1bb92291f5520b90b"
     },
     {
       "path": "ultra-stationery/atelier.glb",
       "file": "atelier.glb",
-      "sizeBytes": 2008808,
-      "sha256": "1224bd75de444a5f429b57419b8615b65cbc4e04158a30c64a9c762c4469663d"
+      "sizeBytes": 2804712,
+      "sha256": "fd62348412a050c4da885b5de06f0e6c844e23c0fef12fdff9ceb9edf8c97439"
     },
     {
       "path": "ultra-stationery/retractable.glb",
       "file": "retractable.glb",
-      "sizeBytes": 1498816,
-      "sha256": "a99f963eb91c4e9929c57963a1cbdac015c19e063409a817b44a68f993025a4c"
+      "sizeBytes": 2078576,
+      "sha256": "3729cef7604050c2d76c8743af124f568acdbb1d05068585f17df43d545733e6"
     },
     {
       "path": "ultra-stationery/guilloche-normal-2k.png",
       "file": "guilloche-normal-2k.png",
-      "sizeBytes": 1992764,
-      "sha256": "58447c2064a71fca3ee922fda4ae4235d3971bf415a44bf779fddd06b91a6adf"
+      "sizeBytes": 2460167,
+      "sha256": "fcdee42e9edf3349fc62dafa34afc877b255a91b010f19fe84579a3f605f45fe"
     },
     {
       "path": "ultra-stationery/nib-metallurgy-normal-4k.png",
       "file": "nib-metallurgy-normal-4k.png",
-      "sizeBytes": 353676,
-      "sha256": "865b00dab1b910094a2a83d7e1de46e5b815e90c436f1e8ecd6085722c4cebb4"
+      "sizeBytes": 783637,
+      "sha256": "9b5da4242fde212422b4ef0e7e4e2ebf3f62d32740f93198a2554efee3d970d9"
     },
     {
       "path": "ultra-stationery/nib-metallurgy-roughness-4k.png",
       "file": "nib-metallurgy-roughness-4k.png",
-      "sizeBytes": 265798,
-      "sha256": "1194774e70f075a54f0068cfb1050cba74a49fd16b2316e0cb3f7adbb4463612"
+      "sizeBytes": 345275,
+      "sha256": "8230f1addc52a5d6eca4aa50a45c9382be512723594140dde8c77591fb9c5982"
     },
     {
       "path": "ultra-stationery/jade-fine.webp",
       "file": "jade-fine.webp",
-      "sizeBytes": 54766,
-      "sha256": "6c964fda78e9fb6393f0cb4de8b5f0e48890f64221fc43f134a3a319429febf9"
+      "sizeBytes": 135018,
+      "sha256": "f466735d16566cd895ac23c77f3306a98ed0184577402f0db38c3238b111d1da"
     },
     {
       "path": "ultra-stationery/ocean-wide.webp",
       "file": "ocean-wide.webp",
-      "sizeBytes": 49276,
-      "sha256": "2f4023dd6c479bbd948cee68a2925fb07936cab73a8e06d86f52671a3e4f127e"
+      "sizeBytes": 126348,
+      "sha256": "02126e54453c3f375cbe5270a99a0c5d06ac51decc965d2126b3560eebf48ef5"
     },
     {
       "path": "ultra-stationery/vermilion-ripple.webp",
       "file": "vermilion-ripple.webp",
-      "sha256": "754b830e0c28fe5c021f7247be25310003aab693ff6669efd79be07fdde489d4",
-      "sizeBytes": 95596
+      "sha256": "98718c1326d1459417edf75e463d793756c5c64673d2a43df60110f0ea0a82c1",
+      "sizeBytes": 121966
     },
     {
       "path": "ultra-stationery/smoked-walnut.webp",
       "file": "smoked-walnut.webp",
-      "sha256": "ca2e0544ff50a029213492f22f215f6f4896f7bc04ffc2d9090c081ca3217537",
-      "sizeBytes": 80888
+      "sha256": "af22a68c3b901e17464cbc4e880e5721bd69183651e27cca6c455e8f487887f8",
+      "sizeBytes": 100516
     },
     {
       "path": "ultra-stationery/drawn-palladium.webp",
       "file": "drawn-palladium.webp",
-      "sha256": "4682666e44086109e5cc94009427fa0ab3f4e3c7779048427ff003ad5d4d99d2",
-      "sizeBytes": 48840
+      "sha256": "1c3c0baebd83341179dc78e2324f074549b3b0f59c88d6b8ca45278f8c3451be",
+      "sizeBytes": 47468
     },
     {
       "path": "ultra-stationery/champagne-silk.webp",
       "file": "champagne-silk.webp",
-      "sha256": "159cd5a1c0f38398973eb321d07bd41348b4751216936fa06609365dcd25b6bc",
-      "sizeBytes": 43104
+      "sha256": "21830a9b936826921bf3059779bc302dfbb4e95dcf8fde72e30355fc80e6870e",
+      "sizeBytes": 80956
     },
     {
       "path": "ultra-stationery/graphite-blast.webp",
       "file": "graphite-blast.webp",
-      "sha256": "23ddac6e81f51f484d5afa6b16159d9e19996263adcbfd363810ec4775d41c64",
-      "sizeBytes": 63624
+      "sha256": "b505765a324ed2b189a62f5edf3050ea3018f884cb8e5694562ac0df9f1fa63c",
+      "sizeBytes": 71440
     },
     {
       "path": "ultra-stationery/frosted-titanium.webp",
       "file": "frosted-titanium.webp",
-      "sha256": "349474ddfc787dde13bc1c07ae1dc9ec72d975a76d4a33ff76d4a69787c5f638",
-      "sizeBytes": 69828
+      "sha256": "c2f3526c89ee7458b76cebde594669ca41b6f0e3591789c4a9516e818d6a0859",
+      "sizeBytes": 72178
     },
     {
       "path": "ultra-stationery/bronze-rose.webp",
       "file": "bronze-rose.webp",
-      "sha256": "007f4fc784b421c92cebeeec433791439e96024fd5b135c6eeac9e3bb2ad8d47",
-      "sizeBytes": 57038
+      "sha256": "197c13ba32e9187c02c29b12423e95b2f730cf57642b85a546bbd5f6853a7f96",
+      "sizeBytes": 81428
     },
     {
       "path": "ultra-stationery/night-rose.webp",
       "file": "night-rose.webp",
-      "sha256": "5dc2e1e9c590ed0473d0d310ff48c97ab6ddda4ae321accc96be9dca9b38e987",
-      "sizeBytes": 57010
+      "sha256": "bffc5758f3cef70c1aaf57c8b789c113bc3305756c355afdc33539d040c3d975",
+      "sizeBytes": 77636
     },
     {
       "path": "ultra-stationery/oxblood.webp",
       "file": "oxblood.webp",
-      "sha256": "2b15460bf8fec65630e55c462532f7ca64fbe9f5184c35ef2f95095f43cd95e3",
-      "sizeBytes": 51484
+      "sha256": "41f6958143540d37d9bf8fcd2f2bc1a4fe2d6814746750eef74b2ec6110a56e1",
+      "sizeBytes": 116216
     },
     {
       "path": "ultra-stationery/moonstone.webp",
       "file": "moonstone.webp",
-      "sha256": "388ab63ccc3550c7e3d1432f9f0d3e35b7ddf7d25807a5ff12c2ef7d5340bf72",
-      "sizeBytes": 45126
+      "sha256": "27c882a2db26a25690b588de6f1142b617b2ed2a5e91f19b2d62f8192d9f185a",
+      "sizeBytes": 111872
     },
     {
       "path": "ultra-stationery/fir-black.webp",
       "file": "fir-black.webp",
-      "sha256": "59d296aca3e3fad8fece853b78a13e2c78f20222af37bcbb380f2cc18484161a",
-      "sizeBytes": 36044
+      "sha256": "a3542e085b7388b0367396fe38684f17c6cd76d67a46d7ec60da13a1b02d2971",
+      "sizeBytes": 98802
     },
     {
       "path": "ultra-stationery/moss-glass.webp",
       "file": "moss-glass.webp",
-      "sha256": "5907c0e975b5fdfd0038279011ea0d09c66d7be454e91c337f8c5f96e1a38368",
-      "sizeBytes": 56870
+      "sha256": "f6d327cb295548507ff427a89f02c9fcd6e3f253714308faf9899ec5c3d219b9",
+      "sizeBytes": 113888
     },
     {
       "path": "ultra-stationery/tortoise-honey.webp",
       "file": "tortoise-honey.webp",
-      "sha256": "1a7c2b4cad0f8778fe64064d0d709b5eb43fba89c0a05e82c00212ed0e84328d",
-      "sizeBytes": 85524
+      "sha256": "92e8f860b0573e5a974c692c98b6d69aa0b567ed79cd66a5564465c689770760",
+      "sizeBytes": 120486
     },
     {
       "path": "ultra-stationery/obsidian.webp",
       "file": "obsidian.webp",
-      "sha256": "4769fca571a854948cffff8960d35cd3bf87e694ed6f99f86c14743fa9ef8341",
-      "sizeBytes": 18240
+      "sha256": "2a32e4ad8c6c02cc95fc527359cc024f8afb777331eda6bdbe506ec973193e4b",
+      "sizeBytes": 11770
     },
     {
       "path": "ultra-stationery/ivory-cream.webp",
       "file": "ivory-cream.webp",
-      "sha256": "3719c4c5f36d911d6d64f45f3101b36b5e38bf9e2f228514b636bbfe797b9c94",
-      "sizeBytes": 35656
+      "sha256": "f409fc3b2826478dbe08ba9e0294b06d0d959bf2fcc4954ebd0211d978718145",
+      "sizeBytes": 19828
     },
     {
       "path": "ultra-stationery/fluted-gilt.webp",
       "file": "fluted-gilt.webp",
-      "sha256": "166c3960d98dd3096e1d063a0e3457048baf9899989d60eb975769f8b6c16ca6",
-      "sizeBytes": 65670
+      "sha256": "cbbf1f13bc3db79d8b4f638ac98aae859fd82577a9c73b2a4051d95744c7e3d6",
+      "sizeBytes": 58336
     }
   ],
   "contributes": {
@@ -174,9 +174,9 @@
           "kind": "lacquer",
           "baseColor": "#38996f",
           "secondaryColor": "#091e1c",
-          "roughness": 0.223,
-          "metalness": 0.03,
-          "normalStrength": 0.034,
+          "roughness": 0.203,
+          "metalness": 0.025,
+          "normalStrength": 0.021,
           "textureScale": 1,
           "texture": "ultra-stationery/jade-fine.webp"
         },
@@ -186,9 +186,9 @@
           "kind": "lacquer",
           "baseColor": "#477fb2",
           "secondaryColor": "#0c1728",
-          "roughness": 0.202,
-          "metalness": 0.03,
-          "normalStrength": 0.038,
+          "roughness": 0.19,
+          "metalness": 0.024,
+          "normalStrength": 0.023,
           "textureScale": 1,
           "texture": "ultra-stationery/ocean-wide.webp"
         },
@@ -198,9 +198,9 @@
           "kind": "ebonite",
           "baseColor": "#271e22",
           "secondaryColor": "#a74834",
-          "roughness": 0.294,
-          "metalness": 0.017,
-          "normalStrength": 0.097,
+          "roughness": 0.314,
+          "metalness": 0.012,
+          "normalStrength": 0.082,
           "textureScale": 1,
           "texture": "ultra-stationery/vermilion-ripple.webp"
         },
@@ -210,9 +210,9 @@
           "kind": "wood",
           "baseColor": "#5c392a",
           "secondaryColor": "#d19056",
-          "roughness": 0.37,
-          "metalness": 0.014,
-          "normalStrength": 0.145,
+          "roughness": 0.414,
+          "metalness": 0.012,
+          "normalStrength": 0.152,
           "textureScale": 1,
           "texture": "ultra-stationery/smoked-walnut.webp"
         },
@@ -222,9 +222,9 @@
           "kind": "satin",
           "baseColor": "#b8bec3",
           "secondaryColor": "#767c82",
-          "roughness": 0.283,
-          "metalness": 0.926,
-          "normalStrength": 0.115,
+          "roughness": 0.268,
+          "metalness": 0.94,
+          "normalStrength": 0.09,
           "textureScale": 1,
           "texture": "ultra-stationery/drawn-palladium.webp"
         },
@@ -234,9 +234,9 @@
           "kind": "satin",
           "baseColor": "#d8b274",
           "secondaryColor": "#936a3e",
-          "roughness": 0.31,
-          "metalness": 0.91,
-          "normalStrength": 0.085,
+          "roughness": 0.305,
+          "metalness": 0.923,
+          "normalStrength": 0.075,
           "textureScale": 1,
           "texture": "ultra-stationery/champagne-silk.webp"
         },
@@ -246,9 +246,9 @@
           "kind": "satin",
           "baseColor": "#40454a",
           "secondaryColor": "#797c7e",
-          "roughness": 0.466,
-          "metalness": 0.79,
-          "normalStrength": 0.238,
+          "roughness": 0.475,
+          "metalness": 0.834,
+          "normalStrength": 0.21,
           "textureScale": 1,
           "texture": "ultra-stationery/graphite-blast.webp"
         },
@@ -258,9 +258,9 @@
           "kind": "satin",
           "baseColor": "#a1a5a9",
           "secondaryColor": "#dddeda",
-          "roughness": 0.407,
-          "metalness": 0.78,
-          "normalStrength": 0.197,
+          "roughness": 0.417,
+          "metalness": 0.831,
+          "normalStrength": 0.178,
           "textureScale": 1,
           "texture": "ultra-stationery/frosted-titanium.webp"
         },
@@ -270,9 +270,9 @@
           "kind": "alloy",
           "baseColor": "#aa694c",
           "secondaryColor": "#4f2d25",
-          "roughness": 0.298,
-          "metalness": 0.925,
-          "normalStrength": 0.23,
+          "roughness": 0.265,
+          "metalness": 0.931,
+          "normalStrength": 0.285,
           "textureScale": 1,
           "texture": "ultra-stationery/bronze-rose.webp"
         },
@@ -282,9 +282,9 @@
           "kind": "alloy",
           "baseColor": "#223852",
           "secondaryColor": "#6798ae",
-          "roughness": 0.255,
-          "metalness": 0.82,
-          "normalStrength": 0.22,
+          "roughness": 0.236,
+          "metalness": 0.863,
+          "normalStrength": 0.266,
           "textureScale": 1,
           "texture": "ultra-stationery/night-rose.webp"
         },
@@ -294,9 +294,9 @@
           "kind": "lacquer",
           "baseColor": "#692638",
           "secondaryColor": "#e19876",
-          "roughness": 0.205,
-          "metalness": 0.035,
-          "normalStrength": 0.038,
+          "roughness": 0.185,
+          "metalness": 0.026,
+          "normalStrength": 0.019,
           "textureScale": 1,
           "texture": "ultra-stationery/oxblood.webp"
         },
@@ -306,9 +306,9 @@
           "kind": "lacquer",
           "baseColor": "#d4cbb9",
           "secondaryColor": "#edeee9",
-          "roughness": 0.178,
-          "metalness": 0.055,
-          "normalStrength": 0.029,
+          "roughness": 0.194,
+          "metalness": 0.046,
+          "normalStrength": 0.018,
           "textureScale": 1,
           "texture": "ultra-stationery/moonstone.webp"
         },
@@ -318,9 +318,9 @@
           "kind": "lacquer",
           "baseColor": "#397765",
           "secondaryColor": "#101c19",
-          "roughness": 0.192,
-          "metalness": 0.028,
-          "normalStrength": 0.021,
+          "roughness": 0.175,
+          "metalness": 0.02,
+          "normalStrength": 0.014,
           "textureScale": 1,
           "texture": "ultra-stationery/fir-black.webp"
         },
@@ -330,9 +330,9 @@
           "kind": "lacquer",
           "baseColor": "#9b9a40",
           "secondaryColor": "#433a1f",
-          "roughness": 0.203,
-          "metalness": 0.034,
-          "normalStrength": 0.025,
+          "roughness": 0.193,
+          "metalness": 0.028,
+          "normalStrength": 0.022,
           "textureScale": 1,
           "texture": "ultra-stationery/moss-glass.webp"
         },
@@ -342,9 +342,9 @@
           "kind": "lacquer",
           "baseColor": "#ab6228",
           "secondaryColor": "#391c14",
-          "roughness": 0.198,
-          "metalness": 0.042,
-          "normalStrength": 0.027,
+          "roughness": 0.187,
+          "metalness": 0.038,
+          "normalStrength": 0.02,
           "textureScale": 1,
           "texture": "ultra-stationery/tortoise-honey.webp"
         },
@@ -354,8 +354,8 @@
           "kind": "lacquer",
           "baseColor": "#131517",
           "secondaryColor": "#383d45",
-          "roughness": 0.159,
-          "metalness": 0.023,
+          "roughness": 0.141,
+          "metalness": 0.018,
           "normalStrength": 0.009,
           "textureScale": 1,
           "texture": "ultra-stationery/obsidian.webp"
@@ -366,9 +366,9 @@
           "kind": "lacquer",
           "baseColor": "#efdfbe",
           "secondaryColor": "#d3bc98",
-          "roughness": 0.207,
-          "metalness": 0.016,
-          "normalStrength": 0.011,
+          "roughness": 0.198,
+          "metalness": 0.013,
+          "normalStrength": 0.017,
           "textureScale": 1,
           "texture": "ultra-stationery/ivory-cream.webp"
         },
@@ -378,16 +378,38 @@
           "kind": "alloy",
           "baseColor": "#d2ad6e",
           "secondaryColor": "#796343",
-          "roughness": 0.243,
-          "metalness": 0.891,
-          "normalStrength": 0.048,
+          "roughness": 0.218,
+          "metalness": 0.931,
+          "normalStrength": 0.012,
           "textureScale": 1,
           "texture": "ultra-stationery/fluted-gilt.webp"
         }
       ],
       "studio": {
         "freeFlight": true
-      }
+      },
+      "bodies": [
+        {
+          "id": "octave",
+          "label": "折光 · 八棱平顶",
+          "variant": "octave"
+        },
+        {
+          "id": "bamboo",
+          "label": "青篁 · 双节竹",
+          "variant": "bamboo"
+        },
+        {
+          "id": "column",
+          "label": "廊柱 · 纵棱",
+          "variant": "column"
+        },
+        {
+          "id": "luna",
+          "label": "月弧 · 长圆",
+          "variant": "luna"
+        }
+      ]
     }
   }
 }

@@ -1,5 +1,5 @@
 """Rebuild the editable millimetre engineering scene in Blender 4.3.
-Pass the uncompressed 2.4 or 2.5 kit and destination .blend after --.
+Pass the uncompressed 2.4, 2.5 or 2.6 kit and destination .blend after --.
 """
 from pathlib import Path
 import bpy
@@ -11,7 +11,7 @@ src,dest=map(Path,sys.argv[sys.argv.index('--')+1:])
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc=bpy.context.scene
 version=json.loads((src/'manifest.json').read_text())['version'] if (src/'manifest.json').exists() else '2.4.0'
-assert version in ('2.4.0','2.5.0')
+assert version in ('2.4.0','2.5.0','2.6.0')
 title='Ultra '+version[:-2]
 sc.name=title+' • 01 Master'
 sc.unit_settings.system='METRIC'
@@ -61,7 +61,7 @@ for file,label in [('folio-01','01 Fountain'),('atelier','02 Atelier'),('retract
             weld=ob.modifiers.new('Close UV seam • preview','WELD')
             weld.merge_threshold=.00000005
             sub=ob.modifiers.new('Burnish • editable high mesh','SUBSURF')
-            sub.levels=1
+            sub.levels=0 if version=='2.6.0' else 1
             sub.render_levels=2
     print(file,len(added),'objects')
 # Renderable high mesh on the clips; never round the stamped slit or contact pad.
@@ -85,13 +85,17 @@ bpy.ops.object.select_all(action='DESELECT')
 bpy.context.view_layer.objects.active=bpy.data.objects['ClassicClip']
 readme=bpy.data.texts.new('START HERE')
 readme.write(title+' • 初始为经典装配。按系列开关集合，展开笔尖集合时只选择一套研磨和笔舌。\n'
-             '单位为米，界面显示毫米。全部 174 个零件保留未应用的原始网格。六个笔夹另带可编辑焊接和细分预览。\n'
+             '单位为米，界面显示毫米。保留未应用的原始网格。六个笔夹另带可编辑焊接和细分预览。\n'
              '工作台的刻花、印刷、表面微纹和动态补托由客户端生成。此文件供编辑和观察。\n'
              '运行时导出由建模脚本控制。直接覆盖导出的 GLB 会破坏节点、着色切线、形变或资源校验。')
-assert len(sc.objects)==174
+assert len(sc.objects)==(182 if version=='2.6.0' else 174)
 print('Shape key objects',sum(ob.data.shape_keys is not None for ob in sc.objects))
-if version=='2.5.0':
+if version in ('2.5.0','2.6.0'):
     sys.path.insert(0,str(Path(__file__).resolve().parent))
     import lightbox
     lightbox.setup(sc,src)
+if version=='2.6.0' and (src.parent/'aviary/manifest.json').is_file():
+    import aviary_blend
+    aviary_blend.mount(sc,src,group,readme)
+    bpy.context.view_layer.objects.active=bpy.data.objects['ClassicClip']
 bpy.ops.wm.save_as_mainfile(filepath=str(dest.resolve()),compress=True)

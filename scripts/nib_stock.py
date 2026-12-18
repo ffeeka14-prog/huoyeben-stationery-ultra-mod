@@ -80,6 +80,11 @@ def coin(p,n,tri,back,pose):
         press*=smooth(.91,1.48,side)*(1-smooth(8.49,9.94,x))
     press*=smooth(.34,.71,n[:,1])
     press[locked]=0.
+    return strike(p,n,f,weld,ids,fixed,locked,press,pose)
+
+
+def strike(p,n,f,weld,ids,fixed,locked,press,pose):
+    """Project prescribed heights onto bounded slopes, keeping seams fixed."""
     # Use a single value at each physical vertex even on a mirrored seam.
     depth=np.bincount(ids,press)/np.bincount(ids)
     shift=depth[ids]

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'none'; img-src data:; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>笔环刻字 · 活页本+ Ultra</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:#142a29;color:#172e2d;font:16px/1.55 system-ui,"Noto Sans CJK SC","PingFang SC",sans-serif}
+h1,h2,p{margin:0}button,input{font:inherit;color:inherit}
+button{appearance:none;border:0;border-radius:10px;background:none;cursor:pointer;touch-action:manipulation;min-height:43px;transition:background-color .14s,color .14s}
+select:focus-visible,button:focus-visible,input:focus-visible,canvas:focus-visible,summary:focus-visible{outline:2px solid #bc8440;outline-offset:3px}
+button:disabled{opacity:.54;cursor:wait}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(390px,34%,530px);min-height:100dvh}
+section{position:relative;min-height:500px;background:radial-gradient(ellipse at 51% 56%,#869790 0%,#516762 40%,#203b39 76%,#132625);color:#faf7ec}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+header,.controls{position:absolute;left:0;right:0;display:flex;justify-content:space-between;align-items:center;pointer-events:none}
+header{top:0;padding:28px 32px 43px;background:linear-gradient(#0c2526a8,transparent)}
+.brand{display:flex;align-items:center;gap:14px;font:500 20px "Noto Serif CJK SC",serif;letter-spacing:1px}
+.brand svg{width:30px;height:36px;color:#efcc90}
+small{font:500 12px/1.3 system-ui;letter-spacing:.19em;color:#ebce9c}
+.sheen{font-size:13px;letter-spacing:.09em;color:#e1e8e3}
+.controls{bottom:0;padding:76px 30px 26px;background:linear-gradient(transparent,#102525b8);gap:15px}
+.controls button{pointer-events:auto;min-height:44px;padding:0 17px;background:#162d2bb5;border:1px solid #d4e3da52;border-radius:25px;color:#fff}
+.controls button:hover,.controls button[aria-pressed=true]{background:#eff3ec;color:#162d2b}
+.controls span{display:inline-flex;gap:10px}
+.controls label{font-size:14px;color:#eef5ef}
+aside{padding:clamp(26px,3.6vw,54px);display:flex;align-items:center;background:#f8f7f1}
+form{width:100%;max-width:448px;margin:auto;--muted:#516863;--rule:#d4dbd4;--accent:#155a51}
+h1{font:600 clamp(31px,3.35vw,44px)/1.3 "Noto Serif CJK SC",serif;letter-spacing:.03em;margin-bottom:9px}
+.sub{color:var(--muted);font-size:14px}
+.field{margin-top:clamp(15px,2.65vh,28px)}
+.meta,.tints{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.meta label,.field>.label{font-size:15px;font-weight:600}
+.meta output{font-variant-numeric:tabular-nums;font-size:14px;color:var(--accent)}
+select{font:inherit;color:var(--accent);min-height:44px;background:#fff;border:1px solid var(--rule);border-radius:9px;padding:0 12px;max-width:67%}
+input[type=text]{background:#fff;border:1px solid var(--rule);width:100%;height:56px;border-radius:10px;padding:0 15px;font-size:21px;letter-spacing:.05em;margin-top:8px}
+input[type=range]{margin:8px 0 0;width:100%;height:25px;accent-color:var(--accent);cursor:pointer}
+input[type=radio]{accent-color:var(--accent)}
+.choices{background:#e6eae4;display:grid;grid-template-columns:1fr 1fr;padding:4px;gap:6px;border-radius:13px;margin:13px 0 5px}
+.choices button{font-size:16px}.choices button:first-child{font-family:"Noto Serif CJK SC",serif}
+.choices [aria-pressed=true]{background:#fff;box-shadow:0 1px 4px #23362a15;color:var(--accent);font-weight:600}
+.tints{border-top:1px solid var(--rule);padding-top:18px}
+.metals{display:flex;align-items:center;gap:4px}.metals button{width:44px;height:44px;padding:6px;border-radius:50%;border:1px solid transparent}
+.metals button[aria-pressed=true]{border-color:#2f625b}
+.metals i{display:block;width:30px;height:30px;border-radius:50%;background:linear-gradient(120deg,var(--a),var(--b),#fff9ec,var(--b) 71%,var(--a))}
+#export{width:100%;background:#14554f;color:#fff;min-height:55px;font-size:17px;margin-top:22px;font-weight:550;display:flex;align-items:center;justify-content:center;gap:11px}
+#export:hover{background:#0f433e}#export svg{width:21px}
+details{margin-top:18px;border-top:1px solid var(--rule);padding:15px 0 0;font-size:14px;color:var(--muted)}
+summary{font-weight:550;color:var(--accent);cursor:pointer}
+ol{margin:10px 0 0;padding-left:24px}li+li{margin-top:6px}
+.hint{font-size:13px;color:var(--muted);margin-top:8px;text-align:center}
+#error:not(:empty){margin:13px 0 0;color:#a1321b;font-size:14px}
+#result a{color:#14554f;text-decoration:underline;overflow-wrap:anywhere}
+#result:not(:empty){font-size:14px;padding-top:10px}
+@media (max-width:850px),(orientation:portrait) {
+ main{grid-template-columns:1fr;grid-template-rows:clamp(280px,42dvh,480px) 1fr}
+ section{min-height:0;position:sticky;top:0;z-index:1;overflow:hidden}
+ header{padding:16px 22px 35px}.controls{padding:39px 21px 15px}
+ aside{padding:26px 22px 38px}form{max-width:610px}.brand{font-size:17px}.brand svg{width:23px}
+ .field{margin-top:16px}.sub,.hint{font-size:13px}
+ .controls span{gap:6px}.controls label{font-size:13px}.controls button{font-size:14px;padding:0 14px}
+}
+@media(max-width:485px){.sheen{display:none}.controls label{font-size:12px}.controls{padding-inline:15px}h1{font-size:30px}}
+@media(max-height:610px) and (orientation:landscape){section{position:sticky;top:0;height:100dvh;min-height:246px}main{grid-template-columns:1fr min(43vw,410px);grid-template-rows:auto}.controls label,.sheen{display:none}aside{padding:22px}.field{margin-top:12px}}
+@media(max-height:560px) and (orientation:portrait){section{position:relative}}
+</style>
+</head><body><main>
+<section aria-label="笔帽三维预览">
+<canvas id="pen" tabindex="0" aria-label="拖动旋转笔帽，也可以使用方向键"></canvas>
+<header><div class="brand"><svg viewBox="0 0 36 42" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M18 2 31 24 26 34H10L5 24Z M18 2V20 M10 38H26"/><circle cx="18" cy="23" r="3.2"/></svg>活页本+　<small>ULTRA</small></div><span class="sheen" id="type-title">圆顶笔帽</span></header>
+<div class="controls"><label>拖动旋转笔帽</label><span>
+<button id="zoom" type="button" aria-pressed="false">放大</button>
+<button id="reset" type="button">回正</button></span></div>
+</section>
+<aside><form id="form">
+<h1>笔环刻字</h1>
+<p class="sub">在 1.98 毫米宽的帽环上，刻下你的落款。</p>
+<div class="field meta"><label for="type">笔帽款式</label><select id="type"></select></div>
+<div class="field"><div class="meta"><label for="word">刻字内容</label><output id="count"></output></div>
+<input id="word" type="text" value="见字如晤" maxlength="12" spellcheck="false" autocomplete="off" placeholder="姓名或短句" aria-describedby="error">
+<div class="choices" role="group" aria-label="字形"><button type="button" data-face="serif" aria-pressed="true">衬线</button><button type="button" data-face="sans" aria-pressed="false">无衬线</button></div>
+</div>
+<div class="field">
+<div class="meta"><label for="size">字高</label><output id="sizeout" for="size"></output></div>
+<input id="size" type="range" min="68" max="111" value="102">
+</div>
+<div class="field">
+<div class="meta"><label for="depth">刻深</label><output id="depthout" for="depth"></output></div>
+<input id="depth" type="range" min="20" max="54" value="38" step="2">
+</div>
+<div class="field tints"><div><div class="label" id="scheme">香槟金</div><div class="sub">预览配色</div></div>
+<div class="metals" role="group" aria-label="预览配色">
+<button type="button" aria-pressed="true" data-tone="0" title="香槟金" aria-label="香槟金"><i style="--a:#815921;--b:#dfb45f"></i></button>
+<button type="button" aria-pressed="false" data-tone="1" title="铂银" aria-label="铂银"><i style="--a:#636e79;--b:#c4ceda"></i></button>
+<button type="button" aria-pressed="false" data-tone="2" title="玫瑰金" aria-label="玫瑰金"><i style="--a:#95543d;--b:#e5a081"></i></button></div>
+</div>
+<div id="error" role="alert"></div>
+<button id="export" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M6.5 9.5 12 15l5.5-5.5M3 15v5h18v-5"/></svg>导出笔帽模组</button>
+<div id="result" aria-live="polite"></div>
+<p class="hint">本地生成 .hymod，装好后沿用笔帽和笔环配色。</p>
+<details id="how"><summary>如何装到钢笔上</summary><ol>
+<li>用浏览器保存文件，在活页本+ 0.2.2D beta（Build 69）打开「创意工坊 → 已安装 → 手动导入」。</li>
+<li>选择刚下载的 .hymod，确认安装并启用该模组。</li>
+<li>在「改外观 → 整体」选择对应的母型或工坊整笔，再在「笔帽」中选择刻字款，保存到笔位。笔夹可单独搭配。</li>
+<li>预览和导出共用立体网格。应用内的材质与灯光会影响反光效果。只想换字时，可以导出另一只帽子。</li>
+</ol></details>
+</form></aside>
+</main>
+<script>
+'use strict';
+/*STUDIO*/
+</script>
+</body></html>
